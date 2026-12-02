@@ -1,0 +1,8 @@
+{
+  // Doit être identique au nom du projet dans Cloudflare
+  "name": "etude-420-313",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./public"
+  }
+}
