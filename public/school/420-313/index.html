@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>420-313 · Révision Examen 2 (ch. 6, 7, 8)</title>
+<style>
+:root{--bg:#0f1218;--panel:#171b24;--panel2:#1e2330;--ink:#e7eaf0;--mute:#9aa3b5;--line:#2a3142;--acc:#5aa9ff;--ok:#3fbf7f;--bad:#ef5f5f;--warn:#e7b04a;--c6:#c08cff;--c7:#ff9c5a;--c8:#4fd1c5}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7fa;--panel:#fff;--panel2:#eef1f6;--ink:#161a22;--mute:#5b6478;--line:#d9dee8;--acc:#1f6fd1;--ok:#17894f;--bad:#c93636;--warn:#a76d00;--c6:#7a3fd1;--c7:#c45a12;--c8:#0d8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:auto;padding:.6rem 1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;margin-right:auto}
+.brand small{color:var(--mute);font-weight:400}
+nav button{background:none;border:1px solid transparent;color:var(--mute);padding:.4rem .7rem;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{color:var(--ink);border-color:var(--line);background:var(--panel2)}
+main{max-width:980px;margin:auto;padding:1.2rem 1rem 4rem}
+h1{font-size:1.6rem;margin:.2rem 0 .6rem}h2{font-size:1.25rem;margin:1.6rem 0 .5rem}h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:.8rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:99px;border:1px solid currentColor}
+.t6{color:var(--c6)}.t7{color:var(--c7)}.t8{color:var(--c8)}
+.mute{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--panel2)}
+code{background:var(--panel2);padding:.05rem .3rem;border-radius:4px;font-size:.88em}
+pre{background:var(--panel2);padding:.7rem;border-radius:8px;overflow:auto;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;margin:.35rem 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel2))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--panel2))}
+.opt:disabled{cursor:default}
+.expl{border-left:3px solid var(--acc);padding:.4rem .8rem;margin-top:.6rem;background:var(--panel2);border-radius:0 8px 8px 0}
+.prog{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:.4rem 0 1rem}
+.prog i{display:block;height:100%;background:var(--acc)}
+.score{font-size:2rem;font-weight:800}
+details{background:var(--panel2);border-radius:8px;padding:.5rem .8rem;margin:.5rem 0}
+summary{cursor:pointer;font-weight:600}
+.flash{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.1rem;cursor:pointer;user-select:none}
+.warnbox{border-left:3px solid var(--warn)}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.45rem;font:inherit}
+.hide{display:none}
+footer{color:var(--mute);font-size:.8rem;text-align:center;padding:2rem 1rem}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand">420-313 · Examen 2 <small>ch. 6 · 7 · 8</small></div>
+<nav id="nav">
+<button data-v="accueil" class="on">Accueil</button>
+<button data-v="fiches">Fiches</button>
+<button data-v="quiz">Quiz</button>
+<button data-v="cartes">Cartes</button>
+<button data-v="dev">Développement</button>
+</nav>
+</div></header>
+<main id="app"></main>
+<footer>Contenu tiré des notes du cours 420-313 (Cégep Marie-Victorin). Outil de révision non officiel. Progression sauvegardée dans ce navigateur seulement.</footer>
+
+<script>
+/* ============ DONNÉES : QUESTIONS À CHOIX MULTIPLE ============ */
+// ch = chapitre, q = question, o = options, a = index de la bonne réponse, e = explication
+const Q = [
+// ---------- CHAPITRE 6 ----------
+{ch:6,q:"Quel logiciel malveillant se propage automatiquement d'un système à l'autre, notamment par le réseau, sans qu'un fichier infecté soit partagé ?",o:["Virus","Ver (worm)","Cheval de Troie","Logiciel espion"],a:1,e:"Le ver se propage seul par le réseau. Le virus, lui, infecte des fichiers/programmes et se propage quand ils sont utilisés ou partagés."},
+{ch:6,q:"Un programme se présente comme un utilitaire légitime gratuit, mais dissimule une fonction qui ouvre un accès à l'attaquant. C'est :",o:["Un ver","Un rançongiciel","Un cheval de Troie","Un keylogger"],a:2,e:"Cheval de Troie (Trojan) : apparence légitime + fonctionnalités malveillantes cachées."},
+{ch:6,q:"Quel logiciel malveillant chiffre les fichiers ou bloque l'accès au système pour exiger un paiement ?",o:["Spyware","Rançongiciel (ransomware)","Ver","Adware"],a:1,e:"Rançongiciel. Note : il peut aussi voler des données avant de chiffrer (un malware peut combiner plusieurs comportements)."},
+{ch:6,q:"Un keylogger sert principalement à :",o:["Chiffrer le disque","Enregistrer les frappes au clavier à l'insu de l'utilisateur","Bloquer le trafic entrant","Saturer la bande passante"],a:1,e:"Il peut être logiciel ou matériel, et vise surtout les mots de passe et messages confidentiels."},
+{ch:6,q:"Quelle est la principale différence entre un antivirus et un EDR ?",o:["L'EDR ne détecte que les menaces connues","L'antivirus peut isoler un poste du réseau, pas l'EDR","L'EDR ajoute la surveillance et l'investigation (ex. isoler un poste compromis)","Il n'y a aucune différence"],a:2,e:"Antivirus : détecter/bloquer. EDR (Endpoint Detection and Response) : surveille l'activité, aide à investiguer et peut isoler un poste."},
+{ch:6,q:"L'antivirus n'affiche aucune alerte sur un poste. Que peut-on conclure ?",o:["Le poste est sain","Le poste est forcément compromis","Rien de certain : un antivirus peut manquer une menace inconnue","Le pare-feu est désactivé"],a:2,e:"L'absence d'alerte ne garantit pas qu'un poste est sain. D'où la nécessité de combiner plusieurs mesures."},
+{ch:6,q:"Quelle sauvegarde copie les modifications depuis la dernière sauvegarde COMPLÈTE ?",o:["Complète","Incrémentielle","Différentielle","Miroir"],a:2,e:"Différentielle = depuis la dernière complète. Incrémentielle = depuis la dernière sauvegarde (de n'importe quel type)."},
+{ch:6,q:"Quelle sauvegarde copie seulement les modifications depuis la dernière sauvegarde, quelle qu'elle soit ?",o:["Complète","Incrémentielle","Différentielle","Hors site"],a:1,e:"Incrémentielle. Truc : « incrément » = petit pas depuis le pas précédent."},
+{ch:6,q:"Que signifie la règle 3-2-1 ?",o:["3 antivirus, 2 pare-feu, 1 EDR","3 copies, sur 2 types de supports, dont 1 hors site","3 sauvegardes par jour, 2 par semaine, 1 par mois","3 mots de passe, 2 facteurs, 1 compte"],a:1,e:"3 copies (en comptant l'original), 2 types de supports, 1 copie hors site. On ajoute idéalement une copie hors ligne ou immuable contre les rançongiciels."},
+{ch:6,q:"Pourquoi des sauvegardes accessibles avec les mêmes permissions que les fichiers originaux sont-elles risquées ?",o:["Elles prennent trop de place","Un rançongiciel peut aussi les chiffrer ou les supprimer","Elles ne peuvent pas être restaurées","Elles désactivent l'antivirus"],a:1,e:"Il faut protéger les sauvegardes (permissions adaptées, copie isolée/hors ligne) et tester régulièrement la restauration."},
+{ch:6,q:"Le chiffrement du disque (BitLocker, LUKS) protège surtout contre :",o:["Un logiciel malveillant exécuté pendant la session","La perte ou le vol de l'ordinateur","L'hameçonnage","Un SYN flood"],a:1,e:"Une fois la session ouverte, un malware accède aux fichiers comme l'utilisateur : le chiffrement ne remplace pas les autres mesures."},
+{ch:6,q:"Dans l'Observateur d'événements Windows, l'identifiant 4625 correspond à :",o:["Ouverture de session réussie","Échec d'ouverture de session","Création d'un compte","Ajout à un groupe local"],a:1,e:"4624 = réussie · 4625 = échec · 4720 = création de compte · 4732 = ajout d'un membre à un groupe local de sécurité."},
+{ch:6,q:"L'identifiant d'événement Windows 4720 indique :",o:["Création d'un compte utilisateur","Échec de connexion","Ouverture de session réussie","Ajout à un groupe local"],a:0,e:"4720 = création d'un compte. Un compte créé inopinément est un signal d'alerte classique après une compromission."},
+{ch:6,q:"L'identifiant 4732 dans les journaux de sécurité Windows signifie :",o:["Échec de connexion","Ouverture de session réussie","Ajout d'un membre à un groupe local de sécurité","Suppression de journal"],a:2,e:"Ex. : un compte ajouté au groupe Administrateurs → possible escalade de privilèges."},
+{ch:6,q:"Plusieurs événements 4625 successifs pour un même compte peuvent indiquer :",o:["Une sauvegarde en cours","Une tentative d'accès non autorisé (ex. force brute)","Une mise à jour Windows","Un fonctionnement normal du pare-feu"],a:1,e:"Mais une alerte n'est pas une preuve : il faut l'analyser dans son contexte."},
+{ch:6,q:"Quel est le rôle d'un SIEM ?",o:["Chiffrer les disques","Centraliser et corréler les journaux de plusieurs systèmes","Remplacer l'antivirus","Bloquer les ports"],a:1,e:"SIEM = Security Information and Event Management (ex. Splunk, QRadar, Wazuh)."},
+{ch:6,q:"Un courriel personnalisé, mentionnant le nom de votre gestionnaire et un projet réel, vous demande d'ouvrir une pièce jointe. C'est du :",o:["Phishing générique","Harponnage (spear phishing)","Baiting","Smishing"],a:1,e:"Harponnage = hameçonnage ciblé sur une personne/organisation précise, avec un message personnalisé."},
+{ch:6,q:"Une clé USB intitulée « Salaires 2026 » est laissée dans le stationnement. Quelle technique ?",o:["Pretexting","Appât (baiting)","Vishing","Harponnage"],a:1,e:"L'appât exploite la curiosité de la victime."},
+{ch:6,q:"Quelqu'un appelle en se présentant comme le service informatique et invente un problème urgent pour obtenir votre mot de passe. Technique principale :",o:["Baiting","Usurpation d'identité / prétexte (pretexting)","Smishing","Keylogger"],a:1,e:"Le prétexte = un scénario inventé pour paraître digne de confiance. Par téléphone, on parle aussi de vishing."},
+{ch:6,q:"Le smishing est de l'hameçonnage par :",o:["Téléphone (voix)","SMS","Courriel","Clé USB"],a:1,e:"Smishing = SMS. Vishing = voix (téléphone)."},
+{ch:6,q:"Vous avez ouvert une pièce jointe suspecte. Quelle action est À ÉVITER ?",o:["Prévenir rapidement le service informatique","Isoler le poste du réseau si demandé","Supprimer les fichiers et journaux pour nettoyer","Changer ses identifiants depuis un appareil fiable"],a:2,e:"Il ne faut pas supprimer fichiers ou journaux : ils aident à comprendre l'incident."},
+{ch:6,q:"La défense en profondeur consiste à :",o:["Installer l'antivirus le plus puissant","Combiner plusieurs mesures pour qu'une seule défaillance ne compromette pas tout","Placer le pare-feu au fond du réseau","Chiffrer deux fois les données"],a:1,e:"Ex. : compte sans privilèges + logiciels à jour + antivirus + pare-feu + sauvegardes protégées + surveillance."},
+{ch:6,q:"Pourquoi travailler avec un compte standard plutôt qu'administrateur ?",o:["Le poste démarre plus vite","Un malware exécuté sous ce compte a moins de permissions pour modifier le système","Les mises à jour sont désactivées","Le pare-feu n'est plus nécessaire"],a:1,e:"C'est le principe du moindre privilège, combiné à la séparation des rôles (compte admin distinct)."},
+{ch:6,q:"Le « facteur humain » en sécurité désigne :",o:["Le nombre d'employés du service TI","L'influence des comportements, décisions et erreurs humaines sur la sécurité","Le taux de faux positifs","Le coût de la formation"],a:1,e:"Les attaquants manipulent parfois les gens plutôt que d'exploiter une faille technique."},
+{ch:6,q:"Quelles mises à jour doivent être prioritaires ?",o:["Les mises à jour esthétiques","Celles qui corrigent des vulnérabilités connues pour être exploitées","Celles des jeux","Aucune, il faut attendre un an"],a:1,e:"Un correctif (patch) corrige une vulnérabilité. OS, navigateurs, bureautique et applications doivent être maintenus à jour."},
+{ch:6,q:"Une vulnérabilité est :",o:["Un élément susceptible de causer un dommage","Une faiblesse qui peut être exploitée","Une mesure de protection","Un journal d'événements"],a:1,e:"Menace = élément susceptible de causer un dommage. Vulnérabilité = faiblesse exploitable (ex. logiciel non corrigé)."},
+// ---------- CHAPITRE 7 ----------
+{ch:7,q:"Avec la requête concaténée SELECT * FROM comptes WHERE nom = '...' AND mdp = '...', l'attaquant saisit admin' -- comme nom. Résultat ?",o:["Erreur, rien ne se passe","La vérification du mot de passe est mise en commentaire : connexion en tant qu'admin","La table est supprimée","Le mot de passe d'admin est affiché"],a:1,e:"-- commence un commentaire SQL : tout ce qui suit (AND mdp = ...) disparaît."},
+{ch:7,q:"Quelle est la contre-mesure PRINCIPALE contre l'injection SQL ?",o:["Validation en JavaScript","Requêtes préparées avec paramètres liés","Cookie HttpOnly","Jeton anti-CSRF"],a:1,e:"La structure de la requête est fixée d'avance ; la valeur est transmise séparément et n'est jamais interprétée comme du SQL."},
+{ch:7,q:"Une injection SQL peut atteindre quels objectifs CIA ?",o:["Seulement la confidentialité","Confidentialité et intégrité seulement","Les trois : lire, modifier, supprimer","Aucun"],a:2,e:"Selon les droits du compte BD. D'où le moindre privilège : pas de DROP TABLE pour une page qui lit des produits."},
+{ch:7,q:"Dans une attaque XSS, quel est l'« interpréteur » qui exécute le code injecté ?",o:["Le serveur SQL","Le navigateur de la victime","Le pare-feu","Le shell du serveur"],a:1,e:"Le XSS est une injection dont l'interpréteur est le navigateur ; le script s'exécute dans l'origine du site légitime."},
+{ch:7,q:"Quelle est la contre-mesure principale contre le XSS ?",o:["Requêtes préparées","Encoder les sorties (ex. htmlspecialchars)","SYN cookies","Régénérer l'ID de session"],a:1,e:"< devient &lt;, > devient &gt; : le texte est affiché au lieu d'être interprété. HttpOnly limite les conséquences."},
+{ch:7,q:"Quel type de XSS est le plus dangereux, car il touche tous ceux qui consultent la page ?",o:["XSS réfléchi","XSS stocké","CSRF","Fixation de session"],a:1,e:"Stocké : le code est dans la base de données (commentaire, profil). Réfléchi : dans la requête, touche celui qui clique le lien piégé."},
+{ch:7,q:"Un lien piégé contient ?q=<script>…<\/script> et la victime doit cliquer dessus. Type ?",o:["XSS stocké","XSS réfléchi","CSRF","Manipulation de cookie"],a:1,e:"Le code est dans la requête (paramètre d'URL) : XSS réfléchi, souvent diffusé par hameçonnage."},
+{ch:7,q:"L'attribut de cookie HttpOnly protège contre :",o:["L'interception réseau","Le vol du cookie par JavaScript (XSS)","Le CSRF","Le SYN flood"],a:1,e:"Le cookie devient inaccessible à document.cookie."},
+{ch:7,q:"L'attribut de cookie Secure garantit que :",o:["Le cookie est chiffré dans le navigateur","Le cookie n'est envoyé qu'en HTTPS","Le cookie n'est pas lisible par JavaScript","Le cookie n'est pas envoyé depuis un autre site"],a:1,e:"Secure → HTTPS seulement → protège contre l'interception réseau."},
+{ch:7,q:"Quel attribut de cookie aide à contrer le CSRF ?",o:["HttpOnly","Secure","SameSite (Strict/Lax)","Max-Age"],a:2,e:"SameSite : le cookie n'est pas envoyé (ou seulement lors d'un simple clic de lien) quand la requête vient d'un autre site."},
+{ch:7,q:"Une origine est définie par :",o:["Le nom d'hôte seulement","Schéma + nom d'hôte + port","Adresse IP + port","Domaine + chemin"],a:1,e:"Le chemin ne compte pas."},
+{ch:7,q:"https://www.cegep.ca/page et https://www.cegep.ca:8443/page ont-elles la même origine ?",o:["Oui, même domaine","Non, le port diffère","Non, le chemin diffère","Oui, même schéma"],a:1,e:"Le port fait partie de l'origine (443 implicite vs 8443)."},
+{ch:7,q:"https://www.cegep.ca/page et https://www.cegep.ca/autre/page ont-elles la même origine ?",o:["Oui, seul le chemin diffère","Non, le chemin diffère","Non, l'hôte diffère","Impossible à dire"],a:0,e:"Schéma, hôte et port identiques → même origine."},
+{ch:7,q:"Une validation du formulaire en JavaScript apporte :",o:["Une protection complète","Une meilleure expérience utilisateur, mais aucune sécurité","Une protection contre le CSRF","Une protection contre l'injection SQL"],a:1,e:"Règle d'or : ne jamais faire confiance au client. Tout se modifie avec F12. Vérifications de sécurité côté serveur."},
+{ch:7,q:"Contre-mesure à la fixation de session :",o:["Utiliser des requêtes préparées","Régénérer l'identifiant de session après chaque authentification réussie","Encoder les sorties","Désactiver les cookies"],a:1,e:"Aussi après tout changement de privilèges. L'ancien identifiant (connu de l'attaquant) devient inutile."},
+{ch:7,q:"Un attaquant envoie le lien https://site.exemple/login?PHPSESSID=abc123 puis utilise abc123 après la connexion de la victime. Attaque ?",o:["Vol de session par XSS","Fixation de session","CSRF","Prédiction d'identifiant"],a:1,e:"Il n'a rien volé : il a imposé un identifiant qu'il connaissait déjà."},
+{ch:7,q:"Des identifiants de session session=1001, 1002, 1003… sont vulnérables à :",o:["La fixation","La prédiction (devinette) de l'identifiant","Le XSS","L'amplification"],a:1,e:"Un ID doit être long, pseudo-aléatoire et sans signification."},
+{ch:7,q:"Un étudiant change le cookie role=etudiant en role=enseignant et obtient plus de droits. Il s'agit de :",o:["XSS stocké","Manipulation de cookie → escalade de privilèges","CSRF","Fixation de session"],a:1,e:"Contre-mesures : garder rôles/permissions côté serveur (le cookie ne contient qu'un ID opaque) ou signer les données côté client."},
+{ch:7,q:"Le contenu (payload) d'un JWT est :",o:["Chiffré avec AES","Encodé en Base64URL, donc lisible par tous","Haché, donc illisible","Stocké uniquement côté serveur"],a:1,e:"Encodé ≠ chiffré. La signature sert à vérifier l'intégrité (non-modification). Signer ne chiffre pas."},
+{ch:7,q:"Combien de parties compte un JWT, séparées par des points ?",o:["2","3","4","5"],a:1,e:"En-tête . contenu . signature."},
+{ch:7,q:"Dans une attaque CSRF, l'attaquant :",o:["Vole le cookie de session","Lit la réponse du serveur","Fait envoyer une requête par le navigateur de la victime connectée, qui joint automatiquement le cookie","Injecte du SQL"],a:2,e:"Il ne vole rien et ne lit pas la réponse : il fait agir la victime à sa place."},
+{ch:7,q:"Contre-mesure principale au CSRF :",o:["Encodage des sorties","Jeton anti-CSRF aléatoire lié à la session, vérifié par le serveur","Requêtes préparées","Chiffrement du disque"],a:1,e:"L'attaquant ne peut pas lire le jeton (politique de même origine). Compléter avec SameSite, pas d'action en GET, réauthentification pour actions critiques."},
+{ch:7,q:"Pourquoi ne jamais effectuer une action (ex. virement) via une requête GET ?",o:["GET est plus lent","Une simple balise <img src=…> sur un autre site suffirait à déclencher l'action","GET n'envoie pas de cookie","GET est toujours chiffré"],a:1,e:"GET sert à consulter, POST à modifier."},
+{ch:7,q:"En visitant un blogue, l'adresse courriel d'un utilisateur est modifiée à son insu sur un réseau social où il est connecté. Attaque ?",o:["XSS réfléchi","CSRF","Fixation de session","Injection SQL"],a:1,e:"La requête vient d'un autre site et le navigateur joint le cookie du réseau social."},
+{ch:7,q:"XSS vs CSRF : à quoi le site fait-il trop confiance dans le CSRF ?",o:["Aux données de l'utilisateur","Au navigateur (le cookie suffit)","À la base de données","Au pare-feu"],a:1,e:"XSS : trop confiance aux données. CSRF : trop confiance au navigateur. XSS peut lire la réponse ; CSRF non."},
+{ch:7,q:"Où ne faut-il JAMAIS placer un identifiant de session ?",o:["Dans un cookie HttpOnly","Dans l'URL (?sessionid=…)","Côté serveur","Dans un cookie Secure"],a:1,e:"Il se retrouve dans l'historique et les journaux."},
+{ch:7,q:"Un infostealer sur le poste de la victime copie les cookies du navigateur. Contre-mesures pertinentes ?",o:["Requêtes préparées","Protection du poste, sessions de courte durée, détection d'anomalies","Encodage des sorties","SameSite seulement"],a:1,e:"Lien avec le chapitre 6 (sécurité du poste)."},
+{ch:7,q:"Selon l'OWASP Top 10 2025, quel est le risque A01 ?",o:["Injection","Contrôle d'accès défaillant","Défaillances cryptographiques","Mauvaise configuration"],a:1,e:"Le 1er risque est souvent un simple oubli de vérification des permissions. L'injection est A05."},
+{ch:7,q:"Dans l'OWASP Top 10 2025, « Injection (SQL, commandes, XSS) » est classée :",o:["A01","A03","A05","A10"],a:2,e:"A05. A04 = défaillances cryptographiques, A07 = défaillances d'authentification, A09 = journalisation et alerte."},
+{ch:7,q:"Où doivent être conservés les secrets (clés API, mots de passe BD) ?",o:["En clair dans le code source","Dans des variables d'environnement / fichier .env exclu du dépôt (.gitignore)","Dans un commentaire HTML","Dans un cookie"],a:1,e:"Principe de programmation sécurisée n° 5."},
+{ch:7,q:"En cas d'erreur, une application sécurisée devrait :",o:["Afficher l'erreur SQL détaillée à l'utilisateur","Afficher un message générique, journaliser les détails, et refuser l'accès","Accorder l'accès par défaut","Redémarrer le serveur"],a:1,e:"Ne jamais révéler d'information ; en cas de doute, refuser plutôt qu'accorder."},
+{ch:7,q:"Que ne faut-il jamais journaliser ?",o:["Les échecs d'authentification","Les refus d'accès","Les mots de passe","L'heure des événements"],a:2,e:"On journalise les échecs et refus, sans jamais les mots de passe."},
+{ch:7,q:"Au Canada, tester une attaque sur un système sans autorisation contrevient notamment à :",o:["L'article 342.1 du Code criminel","La Loi 25 seulement","Aucune loi","L'article 1 de la Charte"],a:0,e:"Art. 342.1 : utilisation non autorisée d'un ordinateur."},
+// ---------- CHAPITRE 8 ----------
+{ch:8,q:"Pourquoi les protocoles de base d'Internet (ARP, IP, TCP, UDP) sont-ils vulnérables ?",o:["Ils sont trop récents","Ils n'authentifient généralement pas l'expéditeur","Ils sont toujours chiffrés","Ils n'utilisent pas d'adresses"],a:1,e:"Conçus dans les années 70-80 entre institutions qui se faisaient confiance : la sécurité n'était pas un objectif."},
+{ch:8,q:"Sur un réseau commuté (switch), pourquoi un attaquant doit-il d'abord faire de l'empoisonnement ARP pour écouter ?",o:["Le switch chiffre le trafic","Le switch envoie chaque trame seulement au destinataire ; il faut détourner les trames vers soi","Wireshark ne fonctionne pas sur un switch","ARP bloque Wireshark"],a:1,e:"Un poste ne voit normalement que son propre trafic."},
+{ch:8,q:"Lors d'une usurpation d'adresse IP, où est envoyée la réponse du serveur ?",o:["À l'attaquant","À l'adresse usurpée (la victime)","Au routeur","Nulle part"],a:1,e:"C'est pourquoi l'attaquant peut difficilement établir une vraie connexion, mais peut diriger des réponses vers une victime (amplification)."},
+{ch:8,q:"Un paquet arrive d'Internet avec une adresse source 192.168.1.20. Que doit faire le pare-feu ?",o:["L'accepter","Le rejeter : une adresse privée venant d'Internet est forcément falsifiée","Le rediriger vers la DMZ","Le chiffrer"],a:1,e:"Filtrer les adresses incohérentes est une contre-mesure à l'usurpation IP."},
+{ch:8,q:"« Une adresse IP identifie, elle n'authentifie pas. » Conséquence pratique ?",o:["Il faut changer d'IP souvent","Une application ne devrait pas accorder de droits sur la seule base de l'IP source","Les IP sont chiffrées","Il faut désactiver IPv6"],a:1,e:"Authentifier avec la cryptographie (TLS, SSH, VPN) : par des clés, pas par une adresse."},
+{ch:8,q:"Symptôme typique d'un empoisonnement ARP dans la table ARP de la victime :",o:["Deux adresses IP différentes associées à la même adresse MAC","Une table ARP vide","Une adresse IP associée à aucune MAC","Des adresses IPv6 seulement"],a:0,e:"La MAC de l'attaquant apparaît pour l'IP du serveur/passerelle ET pour sa propre IP."},
+{ch:8,q:"Pourquoi l'empoisonnement ARP fonctionne-t-il ?",o:["ARP utilise un chiffrement faible","ARP n'a aucune authentification : un poste met à jour sa table même pour une réponse non sollicitée","ARP fonctionne sur Internet entier","ARP utilise TCP"],a:1,e:""},
+{ch:8,q:"Quelle est la portée d'une attaque d'empoisonnement ARP ?",o:["Tout Internet","Le réseau local seulement","Seulement le Wi-Fi","Seulement les serveurs DNS"],a:1,e:"L'attaquant doit être déjà connecté au réseau local → raison de plus pour segmenter."},
+{ch:8,q:"Une fois en position d'homme du milieu (MITM), l'attaquant peut atteindre :",o:["Seulement la confidentialité","Confidentialité, intégrité et disponibilité (lire, modifier, bloquer)","Seulement la disponibilité","Aucun objectif si le trafic est en HTTP"],a:1,e:"Lire (C), modifier (I), bloquer (D)."},
+{ch:8,q:"Au Wi-Fi d'un café, le site de votre banque affiche soudain un avertissement de certificat. Que se passe-t-il probablement, et que faire ?",o:["Rien, accepter l'avertissement","Attaque de l'homme du milieu : ne pas accepter l'avertissement","SYN flood : réessayer plus tard","Le site est en maintenance"],a:1,e:"L'attaquant présente son propre certificat. TLS + validation des certificats protège seulement si on n'ignore pas l'avertissement."},
+{ch:8,q:"HSTS sert à :",o:["Signer les réponses DNS","Demander au navigateur de toujours utiliser HTTPS pour ce site","Bloquer les SYN floods","Isoler les VLAN"],a:1,e:"Empêche l'attaquant de forcer une connexion en HTTP."},
+{ch:8,q:"Dynamic ARP Inspection (sur un commutateur) permet de :",o:["Vérifier les réponses ARP et rejeter les fausses","Chiffrer les trames","Augmenter la bande passante","Remplacer le pare-feu"],a:0,e:"Protection des commutateurs contre l'empoisonnement ARP."},
+{ch:8,q:"Quel objectif CIA vise un déni de service ?",o:["Confidentialité","Intégrité","Disponibilité","Authenticité"],a:2,e:"DoS = rendre un service indisponible. DDoS = distribué sur un grand nombre de machines (impossible à bloquer en filtrant une seule IP)."},
+{ch:8,q:"Un SYN flood appartient à quelle catégorie de DoS ?",o:["Volumétrique","Protocolaire","Applicative","Physique"],a:1,e:"Il épuise les ressources des équipements (file des connexions semi-ouvertes)."},
+{ch:8,q:"Des milliers de requêtes HTTP vers une page de recherche coûteuse : catégorie ?",o:["Volumétrique","Protocolaire","Applicative","Amplification"],a:2,e:"Ressource épuisée : processeur / base de données de l'application."},
+{ch:8,q:"Un ICMP flood et une amplification sont des attaques :",o:["Volumétriques","Protocolaires","Applicatives","Par injection"],a:0,e:"Elles saturent la bande passante du lien réseau."},
+{ch:8,q:"Dans un SYN flood, que n'envoie jamais l'attaquant ?",o:["Le SYN","Le ACK final","Des adresses usurpées","Plusieurs paquets"],a:1,e:"La poignée de main SYN → SYN/ACK → ACK n'est jamais terminée ; la file de connexions semi-ouvertes se remplit."},
+{ch:8,q:"Principale contre-mesure au SYN flood :",o:["HttpOnly","SYN cookies","DMZ","Jeton anti-CSRF"],a:1,e:"Le serveur ne réserve rien tant que la connexion n'est pas confirmée. Activé par défaut sous Linux."},
+{ch:8,q:"L'attaquant envoie 1 Gbit/s de requêtes produisant des réponses 50 fois plus grosses. Combien la victime reçoit-elle ?",o:["1 Gbit/s","5 Gbit/s","50 Gbit/s","500 Gbit/s"],a:2,e:"1 × 50 = 50 Gbit/s. C'est le principe de l'amplification."},
+{ch:8,q:"Une attaque par amplification repose sur :",o:["Des requêtes TCP complètes","De petites requêtes UDP vers des serveurs mal configurés, avec l'IP de la victime comme source usurpée","Un empoisonnement ARP","Une injection SQL"],a:1,e:"Ex. DNS, memcached."},
+{ch:8,q:"L'attaque DDoS contre GitHub en 2018 (> 1 Tbit/s) était :",o:["Un SYN flood","Une amplification via des serveurs memcached ouverts","Un botnet de caméras via Mirai","Une injection SQL"],a:1,e:"Pour memcached, une réponse peut être des dizaines de milliers de fois plus grosse que la requête."},
+{ch:8,q:"Le botnet Mirai (2016) a infecté des objets connectés en :",o:["Exploitant une injection SQL","Essayant leurs mots de passe par défaut","Utilisant un SYN flood","Envoyant des courriels d'hameçonnage"],a:1,e:"Il a ensuite attaqué Dyn (fournisseur DNS), rendant inaccessibles Twitter, Netflix, etc."},
+{ch:8,q:"Un pare-feu AVEC ÉTAT (stateful) :",o:["Exige une règle pour l'aller ET une pour le retour","Accepte automatiquement les réponses à une connexion autorisée","N'examine que le contenu HTTP","Ne filtre que l'ICMP"],a:1,e:"Sans état = chaque paquet isolément → il faut une règle pour l'aller et une pour le retour. pfSense est avec état."},
+{ch:8,q:"Les règles de pare-feu sont lues :",o:["Dans un ordre aléatoire","Dans l'ordre ; la première qui correspond s'applique","De bas en haut ; la dernière s'applique","Toutes en même temps ; la plus restrictive s'applique"],a:1,e:"Une règle Block any placée en premier empêche toutes les règles Pass suivantes de s'appliquer."},
+{ch:8,q:"Le principe « refus par défaut » (default deny) signifie :",o:["Tout est autorisé sauf ce qui est bloqué","Tout ce qui n'est pas explicitement autorisé est interdit","Le pare-feu refuse tout le trafic sortant seulement","Seul l'administrateur peut se connecter"],a:1,e:"Même logique que le moindre privilège."},
+{ch:8,q:"Différence entre les actions block et reject :",o:["Aucune","block rejette silencieusement ; reject rejette en avertissant l'émetteur","reject est plus sécuritaire","block autorise le trafic"],a:1,e:""},
+{ch:8,q:"Pourquoi filtrer aussi le trafic SORTANT ?",o:["Pour accélérer Internet","Un malware cherche à contacter son serveur de commande ou à exfiltrer des données","Ce n'est pas utile","Pour économiser des adresses IP"],a:1,e:""},
+{ch:8,q:"Dans une architecture avec DMZ, quel flux doit être BLOQUÉ ?",o:["Internet → DMZ (443)","LAN → DMZ (ports limités)","DMZ → LAN","Aucun"],a:2,e:"Si le serveur Web est compromis, l'attaquant ne doit pas pouvoir rebondir vers le réseau interne. Internet → LAN est aussi bloqué."},
+{ch:8,q:"Pourquoi place-t-on le serveur Web public dans une DMZ ?",o:["Pour qu'il soit plus rapide","C'est la machine la plus exposée ; la DMZ contient les conséquences de sa compromission","Pour éviter d'utiliser HTTPS","Parce que le LAN est plein"],a:1,e:""},
+{ch:8,q:"Lequel N'EST PAS un apport de la segmentation ?",o:["Un point de contrôle (pare-feu) entre les zones","Une attaque de couche liaison reste locale","Moins de mouvement latéral","Le chiffrement automatique de tout le trafic"],a:3,e:"La segmentation isole ; elle ne chiffre pas."},
+{ch:8,q:"Les VLAN permettent de :",o:["Chiffrer le trafic Internet","Créer plusieurs réseaux logiques isolés sur les mêmes commutateurs physiques","Remplacer les adresses IP","Détecter les intrusions"],a:1,e:"Ex. : postes, serveurs, objets connectés, Wi-Fi invités séparés. La microsegmentation va jusqu'à isoler chaque serveur/application."},
+{ch:8,q:"Le principe de fonctionnement d'un VPN est :",o:["La compression","L'encapsulation : chaque paquet est chiffré puis placé dans un autre paquet","La traduction d'adresses seulement","Le filtrage par port"],a:1,e:"Un observateur ne voit que des paquets chiffrés entre les deux extrémités du tunnel."},
+{ch:8,q:"Qu'assure un VPN ?",o:["Seulement la disponibilité","Confidentialité, intégrité et authentification des extrémités","Protection contre un poste déjà compromis","Protection contre le DDoS"],a:1,e:"Chiffrement symétrique (C, I) + clés/certificats (authentification)."},
+{ch:8,q:"Relier le siège social et une succursale de façon permanente est un VPN :",o:["D'accès distant","Site à site","Tunnel partagé","ZTNA"],a:1,e:"Accès distant = un appareil (télétravail) vers le réseau de l'entreprise."},
+{ch:8,q:"En tunnel partagé (split tunneling) :",o:["Tout le trafic passe par le VPN","Seul le trafic vers le réseau de l'entreprise passe par le VPN","Aucun trafic n'est chiffré","Le VPN est désactivé"],a:1,e:"Plus performant, mais l'appareil reste exposé directement à Internet. Avec WireGuard : paramètre AllowedIPs."},
+{ch:8,q:"Quel paramètre WireGuard détermine tunnel complet vs partagé ?",o:["ListenPort","AllowedIPs","PrivateKey","Endpoint"],a:1,e:""},
+{ch:8,q:"Quelle est une LIMITE d'un VPN ?",o:["Il ne chiffre pas","Il ne protège pas un poste compromis : le malware profite aussi du tunnel","Il ne fonctionne pas en Wi-Fi","Il empêche l'authentification"],a:1,e:"Et la passerelle VPN, exposée sur Internet, est une cible de choix → correctifs + MFA."},
+{ch:8,q:"Différence clé entre IDS et IPS :",o:["L'IDS bloque, l'IPS alerte","L'IDS reçoit une copie du trafic et alerte ; l'IPS est dans le trafic et peut bloquer","Aucune","L'IPS ne fait que journaliser"],a:1,e:""},
+{ch:8,q:"Avec un IPS, quelle est la conséquence d'un faux positif ?",o:["Une simple alerte inutile","Du trafic légitime est bloqué","Une attaque passe inaperçue","Rien"],a:1,e:"Avec un IDS, un faux positif = une alerte inutile."},
+{ch:8,q:"Quelle méthode de détection ne détecte PAS les attaques nouvelles (0-day) ?",o:["Par signature","Par anomalie","Les deux les détectent","Aucune des deux"],a:0,e:"Signature : précis, peu de faux positifs, mais seulement les attaques connues. Anomalie : peut détecter l'inconnu, mais plus de faux positifs."},
+{ch:8,q:"Chaque nuit, l'IDS déclenche une alerte « exfiltration » pendant la sauvegarde légitime. C'est un :",o:["Vrai positif","Faux positif","Faux négatif","Vrai négatif"],a:1,e:"Alerte sans attaque = faux positif."},
+{ch:8,q:"Un attaquant exploite une faille découverte la veille, sans signature existante. Aucune alerte. C'est un :",o:["Vrai positif","Faux positif","Faux négatif","Vrai négatif"],a:2,e:"Attaque sans alerte = faux négatif (le plus dangereux)."},
+{ch:8,q:"Pourquoi trop de faux positifs sont-ils dangereux ?",o:["Ils ralentissent le réseau","Les analystes submergés finissent par ignorer les alertes, et une vraie attaque se perd","Ils effacent les journaux","Ils désactivent l'IDS"],a:1,e:""},
+{ch:8,q:"Dans la règle Suricata alert icmp $HOME_NET any -> any any (msg:\"...\"; itype:8; sid:1000001; rev:1;), que signifie itype:8 ?",o:["Echo Reply","Echo Request (ping)","Port 8","Version 8"],a:1,e:"Type ICMP 8 = Echo Request."},
+{ch:8,q:"Dans une règle Suricata, à partir de quel sid commencent les règles personnalisées ?",o:["1","1000","1 000 000","9 999 999"],a:2,e:"sid = identifiant unique ; rev = numéro de version."},
+{ch:8,q:"En mode IPS, quelle action Suricata supprime le paquet ?",o:["alert","drop","pass","log"],a:1,e:""},
+{ch:8,q:"Dans une règle Suricata, $HOME_NET désigne :",o:["Internet","Les réseaux internes","Le serveur DNS","Le port 80"],a:1,e:""},
+{ch:8,q:"Pourquoi un IDS peut-il identifier le site visité même en HTTPS ?",o:["HTTPS n'est pas chiffré","Le champ SNI de la poignée de main TLS indique le nom du site en clair","L'IDS possède la clé privée du site","Grâce au cookie HttpOnly"],a:1,e:"Option tls.sni dans Suricata."},
+{ch:8,q:"Le principe central de Zero Trust est :",o:["Faire confiance au réseau interne","Ne jamais faire confiance, toujours vérifier — chaque accès à chaque ressource","Utiliser un seul pare-feu très solide","Supprimer les VPN"],a:1,e:"Aucun utilisateur, appareil ou réseau n'est digne de confiance par défaut, à l'intérieur comme à l'extérieur."},
+{ch:8,q:"Quelle publication du NIST fait référence pour Zero Trust ?",o:["SP 800-53","SP 800-207","ISO 27005","SP 800-63"],a:1,e:"NIST SP 800-207 (2020)."},
+{ch:8,q:"Lequel N'EST PAS un des trois principes Zero Trust ?",o:["Vérifier explicitement","Moindre privilège","Présumer la compromission","Faire confiance selon l'emplacement réseau"],a:3,e:"La confiance par emplacement est justement le modèle périmétrique (château fort)."},
+{ch:8,q:"En Zero Trust, l'accès à distance se fait idéalement par :",o:["Un VPN donnant accès à tout le réseau","ZTNA : accès à une application précise","Telnet","Un partage de mot de passe"],a:1,e:"ZTNA = Zero Trust Network Access."},
+{ch:8,q:"Zero Trust est :",o:["Un logiciel à installer","Une démarche et une architecture, adoptée progressivement","Un protocole réseau","Un type de pare-feu"],a:1,e:"Elle combine identités/MFA, sécurité des postes, segmentation, chiffrement et surveillance."},
+{ch:8,q:"Un WAF (pare-feu applicatif Web) filtre :",o:["Les trames ARP","Les requêtes HTTP vers une application (ex. injections SQL, XSS)","Les SYN","Les sauvegardes"],a:1,e:"NGFW = reconnaît les applications et intègre souvent un IPS."},
+{ch:8,q:"À quelle couche TCP/IP associe-t-on l'empoisonnement ARP ?",o:["Application","Transport","Internet","Accès réseau (liaison)"],a:3,e:"Accès réseau : usurpation MAC, ARP. Internet : usurpation IP, ICMP flood. Transport : SYN flood, amplification UDP. Application : MITM, DoS applicatif."},
+{ch:8,q:"Un poste reçoit toutes les 2 secondes des réponses ARP non sollicitées disant que l'IP de la passerelle correspond à une nouvelle MAC. Attaque ?",o:["SYN flood","Empoisonnement ARP","Amplification","ICMP flood"],a:1,e:"Probablement pour préparer un MITM."},
+{ch:8,q:"Un serveur reçoit des milliers de ping/s provenant de centaines de caméras IP dans le monde. Attaque ?",o:["Empoisonnement ARP","ICMP flood distribué (DDoS) par botnet","Fixation de session","SYN flood"],a:1,e:""}
+];
+
+/* ============ CARTES (recto/verso) ============ */
+const C = [
+[6,"Virus vs ver","Virus : infecte des fichiers, se propage quand ils sont partagés. Ver : se propage seul par le réseau."],
+[6,"Cheval de Troie","Paraît légitime, cache des fonctions malveillantes."],
+[6,"Antivirus vs EDR","Antivirus : détecter/bloquer. EDR : + surveillance, investigation, isolement du poste."],
+[6,"Sauvegarde incrémentielle","Modifications depuis la DERNIÈRE sauvegarde (quelle qu'elle soit)."],
+[6,"Sauvegarde différentielle","Modifications depuis la dernière sauvegarde COMPLÈTE."],
+[6,"Règle 3-2-1","3 copies · 2 types de supports · 1 hors site (+ idéalement une copie hors ligne/immuable). Tester la restauration."],
+[6,"4624 / 4625","Ouverture de session réussie / échec."],
+[6,"4720 / 4732","Création de compte / ajout d'un membre à un groupe local de sécurité."],
+[6,"SIEM","Centralise et corrèle les journaux de plusieurs systèmes (Splunk, QRadar, Wazuh)."],
+[6,"Phishing vs spear phishing","Hameçonnage générique vs ciblé et personnalisé."],
+[6,"Pretexting","Scénario inventé pour se faire passer pour une personne de confiance."],
+[6,"Baiting","Appât exploitant la curiosité (clé USB inconnue)."],
+[6,"Vishing / Smishing","Hameçonnage par téléphone / par SMS."],
+[6,"Défense en profondeur","Plusieurs couches de protection : une défaillance ne suffit pas à tout compromettre."],
+[6,"Après un clic suspect","Prévenir les TI, isoler le poste, changer identifiants depuis un appareil fiable, NE PAS supprimer fichiers/journaux."],
+[7,"Injection SQL → contre-mesure","Requêtes préparées (paramètres liés). + moindre privilège BD, erreurs génériques."],
+[7,"XSS → contre-mesure","Encoder les sorties (htmlspecialchars). + cookie HttpOnly."],
+[7,"XSS réfléchi / stocké / DOM","Dans la requête (lien piégé) / dans la BD (tous les visiteurs) / dans le DOM."],
+[7,"Secure","Cookie envoyé en HTTPS seulement → contre l'interception."],
+[7,"HttpOnly","Cookie inaccessible au JavaScript → contre le vol par XSS."],
+[7,"SameSite","Cookie non envoyé depuis un autre site → contre le CSRF."],
+[7,"Origine","Schéma + hôte + port (pas le chemin)."],
+[7,"Fixation de session","Attaquant impose un ID connu. Contre : régénérer l'ID après authentification."],
+[7,"ID de session sûr","Long, pseudo-aléatoire, sans signification, jamais dans l'URL."],
+[7,"Manipulation de cookie","role=etudiant → enseignant. Contre : données côté serveur ou signées."],
+[7,"JWT","En-tête.contenu.signature. Base64URL = lisible, NON chiffré. Signature = intégrité."],
+[7,"CSRF","Fait agir la victime connectée ; cookie joint automatiquement ; l'attaquant ne lit pas la réponse."],
+[7,"CSRF → contre-mesures","Jeton anti-CSRF, SameSite, pas d'action en GET, réauthentification."],
+[7,"OWASP A01 (2025)","Contrôle d'accès défaillant. (A05 = Injection)"],
+[7,"Règle d'or","Ne jamais faire confiance au client ; sécurité côté serveur."],
+[8,"Usurpation IP","Champ source falsifié ; la réponse va à l'adresse usurpée."],
+[8,"Empoisonnement ARP","Fausses réponses ARP : IP d'une autre machine ↔ MAC de l'attaquant. Symptôme : 2 IP, même MAC. Local seulement."],
+[8,"MITM → contre-mesures","TLS + validation des certificats, ne jamais ignorer un avertissement, HSTS, VPN, DAI, segmentation."],
+[8,"DoS : 3 catégories","Volumétrique (bande passante) · Protocolaire (équipements) · Applicative (application)."],
+[8,"SYN flood","SYN usurpés, jamais d'ACK → file pleine. Contre : SYN cookies."],
+[8,"Amplification","Petites requêtes UDP usurpées → grosses réponses vers la victime (DNS, memcached ; GitHub 2018)."],
+[8,"Botnet / Mirai","Machines compromises contrôlées à distance. Mirai : objets connectés, mots de passe par défaut, Dyn 2016."],
+[8,"Stateless vs stateful","Sans état : règle aller + retour. Avec état : réponses acceptées automatiquement."],
+[8,"Ordre des règles","Lues dans l'ordre, la première qui correspond s'applique. Refus par défaut en dernier."],
+[8,"DMZ","Serveurs publics isolés. DMZ → LAN bloqué ; Internet → LAN bloqué."],
+[8,"VPN","Tunnel chiffré par encapsulation : C, I, authentification. Site à site vs accès distant."],
+[8,"Full vs split tunnel","Tout le trafic vs seulement le trafic de l'entreprise (AllowedIPs sur WireGuard)."],
+[8,"IDS vs IPS","IDS : copie, alerte. IPS : en ligne, bloque (faux positif = trafic légitime bloqué)."],
+[8,"Signature vs anomalie","Signature : connu, peu de FP, pas de 0-day. Anomalie : inconnu possible, plus de FP."],
+[8,"Faux positif / faux négatif","Alerte sans attaque / attaque sans alerte."],
+[8,"Règle Suricata","action proto src port -> dst port (msg; options; sid ≥ 1 000 000; rev)."],
+[8,"Zero Trust","Ne jamais faire confiance, toujours vérifier. Vérifier explicitement · moindre privilège · présumer la compromission. NIST SP 800-207."],
+[8,"ZTNA","Accès à une application précise plutôt qu'au réseau entier."]
+];
+
+/* ============ QUESTIONS À DÉVELOPPEMENT ============ */
+const D = [
+{ch:8,t:"Règles de pare-feu (exercice du cours)",q:`Une PME a un LAN <code>192.168.10.0/24</code> et une DMZ <code>192.168.20.0/24</code> avec un serveur Web <code>192.168.20.10</code> (HTTP et HTTPS publics). Règles WAN, lues de haut en bas :
+<table><tr><th>#</th><th>Action</th><th>Proto</th><th>Source</th><th>Destination</th><th>Port</th></tr>
+<tr><td>1</td><td>Block</td><td>any</td><td>any</td><td>any</td><td>any</td></tr>
+<tr><td>2</td><td>Pass</td><td>TCP</td><td>any</td><td>192.168.20.10</td><td>443</td></tr>
+<tr><td>3</td><td>Pass</td><td>TCP</td><td>any</td><td>192.168.20.10</td><td>80</td></tr></table>
+1) Pourquoi le site est-il inaccessible ? 2) Corrigez la table. 3) Règle SSH depuis le poste 192.168.10.5 seulement, et sur quelle interface ? 4) Pourquoi une DMZ ? 5) Faut-il une règle pour les réponses du serveur ?`,
+r:`1) Les règles sont lues dans l'ordre et la première qui correspond s'applique : la règle 1 bloque tout, les règles 2 et 3 ne sont jamais atteintes.<br>
+2) Pass TCP any → 192.168.20.10:443 · Pass TCP any → 192.168.20.10:80 · Block any (en dernier = refus par défaut).<br>
+3) Sur l'interface <b>LAN</b> : Pass TCP 192.168.10.5 → 192.168.20.10 port 22, placée avant toute règle bloquant LAN → DMZ.<br>
+4) Le serveur Web est la machine la plus exposée ; s'il est compromis, la DMZ empêche l'attaquant de rebondir vers le LAN (DMZ → LAN bloqué).<br>
+5) Non : le pare-feu est avec état, les réponses d'une connexion autorisée sont acceptées automatiquement.`},
+{ch:8,t:"Périmètre vs Zero Trust",q:"Une employée clique sur un lien d'hameçonnage ; un malware s'installe sur son portable connecté au VPN. L'attaquant vise le serveur de paie. 1) Que se passe-t-il en architecture périmétrique ? 2) Nommez trois mécanismes Zero Trust qui limiteraient l'attaque.",
+r:`1) Le portable est « à l'intérieur » grâce au VPN ; l'attaquant peut balayer le réseau et atteindre le serveur de paie (mouvement latéral), son trafic ressemble à celui d'une employée.<br>
+2) Au choix : <b>moindre privilège</b> (pas accès à la paie si ce n'est pas son travail) ; <b>vérification de l'état de l'appareil</b> (EDR détecte le malware → appareil non conforme perd ses accès) ; <b>microsegmentation</b> (le serveur de paie n'accepte que l'application de paie) ; <b>surveillance/détection d'anomalies</b> (IDS, SIEM) ; <b>réauthentification MFA</b> pour les ressources sensibles.`},
+{ch:8,t:"Analyse d'une capture ARP",q:"Sur le poste 10.10.50.20, Wireshark montre : 10.10.50.1 is at 00:0c:29:aa:aa:aa, puis toutes les 2 s : 10.10.50.1 is at 00:0c:29:66:66:66, avec « duplicate use of 10.10.50.1 detected! ». 1) Que se passe-t-il ? 2) Quelle MAC est l'attaquant ? 3) Conséquences si 10.10.50.1 est la passerelle ? 4) Deux contre-mesures.",
+r:`1) Deux MAC revendiquent la même IP : empoisonnement ARP.<br>
+2) 00:0c:29:66:66:66 : réponses non sollicitées à intervalle régulier, typique d'un outil d'empoisonnement (à confirmer sur la passerelle).<br>
+3) Tout le trafic du poste vers Internet passe par l'attaquant : il peut lire le non-chiffré, modifier (MITM) ou bloquer (DoS).<br>
+4) Chiffrement (TLS, VPN), Dynamic ARP Inspection, segmentation, détection par IDS.`},
+{ch:7,t:"Comparer XSS et CSRF",q:"Comparez le XSS et le CSRF selon : provenance de l'attaque, ce à quoi le site fait trop confiance, possibilité de lire la réponse, contre-mesures.",
+r:`<b>XSS</b> : le code s'exécute dans le site visé ; le site fait trop confiance aux <i>données</i> de l'utilisateur ; l'attaquant peut lire la réponse ; contre-mesures : encodage des sorties, HttpOnly.<br>
+<b>CSRF</b> : la requête vient d'un autre site ; le site fait trop confiance au <i>navigateur</i> (le cookie suffit) ; l'attaquant ne lit pas la réponse ; contre-mesures : jeton anti-CSRF, SameSite (+ pas d'action en GET, réauthentification).`},
+{ch:7,t:"Expliquer la fixation de session",q:"Décrivez une attaque par fixation de session en 4 étapes et donnez la contre-mesure.",
+r:`1) L'attaquant obtient un ID valide non authentifié (ABC123). 2) Il amène la victime à l'utiliser (lien piégé, poste partagé). 3) La victime se connecte ; le serveur associe son compte à ABC123. 4) L'attaquant utilise ABC123 et est connecté comme la victime.<br>
+<b>Contre-mesure</b> : régénérer l'ID de session après chaque authentification réussie (et changement de privilèges).`},
+{ch:7,t:"Injection SQL : expliquer et corriger",q:"Expliquez pourquoi ce code est vulnérable et réécrivez-le de façon sécuritaire : requete = \"SELECT * FROM comptes WHERE nom = '\" + utilisateur + \"' AND mdp = '\" + mot_de_passe + \"'\"",
+r:`L'entrée est concaténée aux instructions : des « données » deviennent du code. Ex. <code>admin' --</code> commente la vérification du mot de passe.<br>
+Correction : <code>curseur.execute("SELECT * FROM comptes WHERE nom = ? AND mdp = ?", (utilisateur, mot_de_passe))</code> (ou PDO : <code>$pdo->prepare(... :nom ...)</code> puis <code>execute(['nom'=>$utilisateur])</code>). La structure est fixée ; la valeur ne peut jamais être interprétée comme du SQL. En défense en profondeur : moindre privilège du compte BD, messages d'erreur génériques. (En pratique, on ne compare pas un mot de passe en clair : on vérifie une empreinte, ch. 5.)`},
+{ch:7,t:"Attributs de cookie",q:"Pour le cookie Set-Cookie: SESSIONID=8f3a…; Secure; HttpOnly; SameSite=Lax — expliquez le rôle de chaque attribut et l'attaque qu'il contre.",
+r:`<b>Secure</b> : envoyé seulement en HTTPS → interception réseau. <b>HttpOnly</b> : inaccessible au JavaScript → vol par XSS. <b>SameSite=Lax</b> : non envoyé depuis un autre site (sauf simple clic de lien) → CSRF. (Max-Age/Expires : durée limitée → réutilisation d'un cookie volé.)`},
+{ch:6,t:"Stratégie de sauvegarde contre les rançongiciels",q:"Une PME veut se protéger contre les rançongiciels. Proposez une stratégie de sauvegarde justifiée.",
+r:`Appliquer la règle <b>3-2-1</b> (3 copies, 2 types de supports, 1 hors site) + une copie <b>hors ligne ou immuable</b>. Protéger les sauvegardes par des <b>permissions distinctes</b> (sinon le rançongiciel les chiffre aussi). Choisir complète + incrémentielle/différentielle selon le besoin. <b>Tester régulièrement la restauration</b> : une sauvegarde non restaurable est inutile.`},
+{ch:6,t:"Réagir à une tentative d'ingénierie sociale",q:"Un « technicien » appelle un employé, parle d'un problème urgent et demande son code MFA. Nommez la technique, trois indices suspects et la conduite à tenir.",
+r:`Technique : prétexte / usurpation d'identité par téléphone (vishing).<br>Indices : urgence, demande de code MFA/mot de passe, contournement de la procédure habituelle.<br>Conduite : ne jamais donner le code ; vérifier par un canal indépendant (rappeler le service TI au numéro officiel) ; signaler rapidement au service informatique.`},
+{ch:8,t:"Lire une règle Suricata",q:"Expliquez chaque partie : alert tls $HOME_NET any -> any any (msg:\"Connexion a exemple.com\"; flow:to_server,established; tls.sni; content:\"exemple.com\"; endswith; nocase; sid:1000002; rev:1;)",
+r:`alert = générer une alerte (drop en IPS) · tls = protocole · $HOME_NET any = réseaux internes, tout port source · -> = direction · any any = toute destination/port · msg = message · flow:to_server,established = client→serveur, connexion établie · tls.sni = examiner le SNI (nom du site, en clair) · content…endswith nocase = le SNI se termine par exemple.com, sans casse · sid 1000002 = ID unique perso (≥ 1 000 000) · rev 1 = version.`}
+];
+
+/* ============ FICHES ============ */
+const F = {
+6:`<h2><span class="tag t6">Ch. 6</span> Sécurité du poste de travail et facteur humain</h2>
+<h3>Menaces</h3>
+<table><tr><th>Malware</th><th>Comportement</th></tr>
+<tr><td>Virus</td><td>Infecte fichiers/programmes ; se propage quand ils sont utilisés ou partagés</td></tr>
+<tr><td>Ver</td><td>Se propage automatiquement par le réseau</td></tr>
+<tr><td>Cheval de Troie</td><td>Paraît légitime, cache des fonctions malveillantes</td></tr>
+<tr><td>Rançongiciel</td><td>Chiffre/bloque pour exiger une rançon (peut aussi voler avant)</td></tr>
+<tr><td>Logiciel espion</td><td>Collecte des infos à l'insu de l'utilisateur</td></tr>
+<tr><td>Keylogger</td><td>Enregistre les frappes (logiciel ou matériel)</td></tr></table>
+<p>Autres vecteurs : pièces jointes, téléchargements douteux, supports amovibles inconnus, vulnérabilités non corrigées, intrusions physiques.</p>
+<h3>Protections</h3>
+<ul><li><b>Antivirus</b> (signatures + comportements) vs <b>EDR</b> (surveillance, investigation, isolement). Pas d'alerte ≠ poste sain.</li>
+<li><b>Pare-feu personnel</b> : trafic entrant et sortant.</li>
+<li><b>Correctifs</b> : priorité aux vulnérabilités connues pour être exploitées.</li>
+<li><b>Sauvegardes</b> : complète / incrémentielle (depuis la dernière) / différentielle (depuis la dernière complète). <b>3-2-1</b> + copie hors ligne/immuable. Tester la restauration.</li>
+<li><b>Chiffrement du disque</b> (BitLocker, LUKS) : contre perte/vol, pas contre un malware en session ouverte.</li>
+<li><b>Défense en profondeur</b> : compte sans privilèges, à jour, antivirus, pare-feu, sauvegardes protégées, surveillance.</li></ul>
+<h3>Surveillance</h3>
+<table><tr><th>ID Windows</th><th>Événement</th></tr><tr><td>4624</td><td>Ouverture de session réussie</td></tr><tr><td>4625</td><td>Échec d'ouverture de session</td></tr><tr><td>4720</td><td>Création d'un compte</td></tr><tr><td>4732</td><td>Ajout à un groupe local de sécurité</td></tr></table>
+<p>Une alerte n'est pas une preuve. <b>SIEM</b> = centraliser et corréler les journaux (Splunk, QRadar, Wazuh).</p>
+<h3>Ingénierie sociale</h3>
+<p>Exploite confiance, politesse, curiosité, peur, urgence. <b>Phishing</b>, <b>spear phishing</b> (ciblé), <b>pretexting</b> (scénario inventé), <b>baiting</b> (clé USB), <b>vishing</b> (téléphone), <b>smishing</b> (SMS).</p>
+<p>Indices : urgence, demande de mot de passe/code MFA, expéditeur ou lien suspect, pièce jointe inattendue, contournement de procédure.</p>
+<p>En cas de compromission : prévenir les TI, isoler le poste, changer les identifiants depuis un appareil fiable, <b>ne pas supprimer</b> fichiers ni journaux.</p>`,
+7:`<h2><span class="tag t7">Ch. 7</span> Sécurité des applications</h2>
+<p><b>Règle d'or</b> : ne jamais faire confiance au client. La validation JavaScript n'apporte aucune sécurité. Quiconque possède le cookie de session <i>est</i> l'utilisateur, et ce cookie est envoyé automatiquement.</p>
+<h3>Attributs de cookie</h3>
+<table><tr><th>Attribut</th><th>Rôle</th><th>Contre</th></tr><tr><td>Secure</td><td>HTTPS seulement</td><td>Interception</td></tr><tr><td>HttpOnly</td><td>Inaccessible au JS</td><td>Vol par XSS</td></tr><tr><td>SameSite</td><td>Pas envoyé depuis un autre site</td><td>CSRF</td></tr><tr><td>Max-Age/Expires</td><td>Durée limitée</td><td>Réutilisation</td></tr></table>
+<p><b>Origine</b> = schéma + hôte + port. Le XSS contourne la politique de même origine en s'exécutant <i>dans</i> l'origine ; le CSRF n'a pas besoin de lire la réponse.</p>
+<h3>Résumé attaques / contre-mesures</h3>
+<table><tr><th>Attaque</th><th>Contre-mesure principale</th></tr>
+<tr><td>Injection SQL (<code>admin' --</code>)</td><td>Requêtes préparées (+ moindre privilège, erreurs génériques)</td></tr>
+<tr><td>XSS (réfléchi, stocké, DOM)</td><td>Encodage des sorties (<code>htmlspecialchars</code>) + HttpOnly</td></tr>
+<tr><td>Vol de session</td><td>HTTPS, Secure, HttpOnly ; jamais d'ID dans l'URL</td></tr>
+<tr><td>Prédiction d'ID</td><td>ID long, aléatoire, sans signification</td></tr>
+<tr><td>Fixation de session</td><td>Régénérer l'ID après authentification</td></tr>
+<tr><td>Manipulation de cookie</td><td>Données côté serveur ou signées</td></tr>
+<tr><td>CSRF</td><td>Jeton anti-CSRF, SameSite, pas d'action en GET, réauthentification</td></tr></table>
+<p><b>JWT</b> : en-tête.contenu.signature ; Base64URL = lisible, <b>non chiffré</b> ; la signature garantit l'intégrité.</p>
+<h3>OWASP Top 10 (2025) — à retenir</h3>
+<p>A01 Contrôle d'accès défaillant · A02 Mauvaise configuration · A03 Chaîne d'approvisionnement · A04 Cryptographie · <b>A05 Injection</b> · A06 Conception non sécurisée · A07 Authentification · A08 Intégrité · A09 Journalisation/alerte · A10 Conditions exceptionnelles.</p>
+<h3>Programmation sécurisée</h3>
+<ol><li>Valider les entrées côté serveur (liste de ce qui est accepté)</li><li>Séparer code et données</li><li>Erreurs génériques ; en cas d'erreur, refuser</li><li>Moindre privilège</li><li>Secrets hors du code (.env + .gitignore)</li><li>Dépendances à jour (<code>npm audit</code>)</li><li>Journaliser échecs et refus, jamais les mots de passe</li></ol>
+<p class="mute">Hors examen selon les notes : buffer overflow (bonus), IDOR/téléversement/clickjacking (« pour aller plus loin »).</p>`,
+8:`<h2><span class="tag t8">Ch. 8</span> Sécurité des réseaux</h2>
+<p>ARP, IP, TCP, UDP n'authentifient pas l'expéditeur. Tous les champs d'un paquet peuvent être fabriqués.</p>
+<h3>Attaques</h3>
+<table><tr><th>Attaque</th><th>Couche</th><th>CIA</th><th>Contre-mesures</th></tr>
+<tr><td>Écoute</td><td>Toutes</td><td>C</td><td>TLS, VPN</td></tr>
+<tr><td>Usurpation IP/MAC</td><td>Internet, accès réseau</td><td>Authenticité</td><td>Filtrer adresses incohérentes, authentification crypto</td></tr>
+<tr><td>Empoisonnement ARP</td><td>Accès réseau</td><td>C, I, D</td><td>Chiffrement, DAI, segmentation</td></tr>
+<tr><td>Homme du milieu</td><td>Toutes</td><td>C, I</td><td>TLS + certificats, HSTS, VPN</td></tr>
+<tr><td>SYN flood</td><td>Transport</td><td>D</td><td>SYN cookies, atténuation DDoS</td></tr>
+<tr><td>ICMP flood, amplification</td><td>Internet, transport</td><td>D</td><td>Atténuation DDoS, rate limiting, pas de services UDP ouverts</td></tr></table>
+<p><b>DoS</b> : volumétrique (bande passante) · protocolaire (équipements, ex. SYN flood) · applicative (app). <b>Amplification</b> : 1 Gbit/s × 50 = 50 Gbit/s ; GitHub 2018 = memcached. <b>Botnet</b> : Mirai 2016, mots de passe par défaut, Dyn.</p>
+<h3>Défenses</h3>
+<ul><li><b>Pare-feu</b> : sans état (règle aller + retour) vs avec état (réponses auto). Règles lues dans l'ordre, la 1re qui correspond s'applique. <b>Refus par défaut</b>. block = silencieux, reject = avertit. Filtrer aussi le sortant. NGFW, WAF.</li>
+<li><b>Segmentation</b> : point de contrôle entre zones, attaque locale reste locale, moins de mouvement latéral. VLAN, microsegmentation.</li>
+<li><b>DMZ</b> : Internet→DMZ ✅ · LAN→DMZ ✅ (limité) · DMZ→LAN ❌ · Internet→LAN ❌.</li>
+<li><b>VPN</b> : encapsulation chiffrée ; C, I, authentification. Site à site / accès distant. Full tunnel / split tunnel (AllowedIPs). IPsec, OpenVPN, WireGuard. Limites : ne protège pas un poste compromis ; passerelle = cible (correctifs + MFA).</li>
+<li><b>IDS</b> (copie, alerte) vs <b>IPS</b> (en ligne, bloque). NIDS (Suricata, Snort) vs HIDS (EDR). Signature (pas de 0-day) vs anomalie (plus de FP).</li>
+<li><b>Zero Trust</b> (NIST SP 800-207) : vérifier explicitement · moindre privilège · présumer la compromission. ZTNA. C'est une démarche, pas un produit.</li></ul>
+<h3>Faux positifs / négatifs</h3>
+<table><tr><th></th><th>Attaque</th><th>Pas d'attaque</th></tr><tr><th>Alerte</th><td>Vrai positif</td><td>Faux positif</td></tr><tr><th>Pas d'alerte</th><td>Faux négatif</td><td>Vrai négatif</td></tr></table>
+<h3>Règle Suricata</h3>
+<pre>alert icmp $HOME_NET any -> any any (msg:"Ping emis depuis le LAN"; itype:8; sid:1000001; rev:1;)</pre>
+<p>action · protocole · source port · direction · destination port · (options). itype:8 = Echo Request. sid perso ≥ 1 000 000. drop en mode IPS. tls.sni = nom du site en clair.</p>
+<p class="mute">Hors examen selon les notes : injection TCP RST, empoisonnement du cache DNS.</p>`
+};
+
+/* ============ ÉTAT ET OUTILS ============ */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const app=document.getElementById('app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let stats=store.get('stats313',{});   // index -> {v: vu, ok: réussi}
+
+function go(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({accueil,fiches,quiz,cartes,dev})[v]();window.scrollTo(0,0)}
+document.getElementById('nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
+
+function chStats(ch){const ids=Q.map((q,i)=>i).filter(i=>Q[i].ch===ch);const seen=ids.filter(i=>stats[i]);const ok=ids.filter(i=>stats[i]&&stats[i].ok);return{n:ids.length,seen:seen.length,ok:ok.length}}
+
+function accueil(){
+const names={6:"Poste de travail et facteur humain",7:"Sécurité des applications",8:"Sécurité des réseaux"};
+app.innerHTML=`<h1>Révision — Examen 2</h1>
+<p class="mute">420-313 Sécurité informatique · chapitres 6, 7 et 8 · ${Q.length} questions, ${C.length} cartes, ${D.length} questions à développement.</p>
+<div class="grid">${[6,7,8].map(c=>{const s=chStats(c);return`<div class="card"><span class="tag t${c}">Ch. ${c}</span><h3>${names[c]}</h3><p class="mute">${s.ok}/${s.n} réussies · ${s.seen} vues</p><div class="prog"><i style="width:${s.n?100*s.ok/s.n:0}%"></i></div><button class="btn" onclick="startQuiz([${c}],false)">Quiz ch. ${c}</button></div>`}).join('')}</div>
+<div class="card"><h3>Examen blanc</h3><p class="mute">30 questions tirées au hasard des trois chapitres, score à la fin.</p>
+<div class="row"><button class="btn" onclick="startQuiz([6,7,8],true,30)">Commencer l'examen blanc</button>
+<button class="btn ghost" onclick="startWrong()">Revoir mes erreurs</button>
+<button class="btn ghost" onclick="if(confirmReset(this))accueil()">Réinitialiser la progression</button></div></div>
+<div class="card warnbox"><b>Méthode suggérée :</b> 1) lire la fiche d'un chapitre ; 2) faire son quiz ; 3) « Revoir mes erreurs » ; 4) développement à voix haute avant d'ouvrir la réponse ; 5) examen blanc.</div>`}
+let resetArm=false;function confirmReset(b){if(!resetArm){resetArm=true;b.textContent="Cliquer encore pour confirmer";setTimeout(()=>{resetArm=false;b.textContent="Réinitialiser la progression"},3000);return false}stats={};store.set('stats313',stats);resetArm=false;return true}
+
+function fiches(c){c=c||6;app.innerHTML=`<div class="row">${[6,7,8].map(x=>`<button class="btn ${x===c?'':'ghost'}" onclick="fiches(${x})">Chapitre ${x}</button>`).join('')}</div><div class="card">${F[c]}</div><button class="btn" onclick="startQuiz([${c}],false)">Faire le quiz du chapitre ${c} →</button>`}
+
+/* ---- QUIZ ---- */
+let S=null;
+function quiz(){app.innerHTML=`<h1>Quiz</h1><div class="card"><p>Choisir les chapitres :</p><div class="row">${[6,7,8].map(c=>`<label><input type="checkbox" class="chk" value="${c}" checked> Ch. ${c}</label>`).join('')}</div>
+<p>Nombre de questions : <select id="nb"><option>10</option><option selected>20</option><option>30</option><option value="999">Toutes</option></select></p>
+<div class="row"><button class="btn" onclick="startQuiz([...document.querySelectorAll('.chk:checked')].map(x=>+x.value),true,+document.getElementById('nb').value)">Commencer</button>
+<button class="btn ghost" onclick="startWrong()">Revoir mes erreurs</button></div></div>`}
+function startQuiz(chs,rand,n){let ids=Q.map((q,i)=>i).filter(i=>chs.includes(Q[i].ch));ids=shuffle(ids);if(n)ids=ids.slice(0,n);if(!ids.length){app.innerHTML='<p>Aucune question.</p>';return}S={ids,k:0,score:0,miss:[]};show()}
+function startWrong(){const ids=shuffle(Object.keys(stats).filter(i=>stats[i]&&!stats[i].ok).map(Number));if(!ids.length){app.innerHTML=`<div class="card"><h2>Aucune erreur enregistrée 🎯</h2><p class="mute">Fais un quiz d'abord, ou toutes tes réponses récentes sont bonnes.</p><button class="btn" onclick="go('quiz')">Aller au quiz</button></div>`;return}S={ids,k:0,score:0,miss:[]};show()}
+function show(){const i=S.ids[S.k],q=Q[i];const order=shuffle(q.o.map((t,j)=>j));
+app.innerHTML=`<div class="row"><span class="tag t${q.ch}">Ch. ${q.ch}</span><span class="mute">Question ${S.k+1} / ${S.ids.length} · score ${S.score}</span></div>
+<div class="prog"><i style="width:${100*S.k/S.ids.length}%"></i></div>
+<div class="card"><p><b>${esc(q.q)}</b></p><div id="opts">${order.map(j=>`<button class="opt" data-j="${j}">${esc(q.o[j])}</button>`).join('')}</div><div id="fb"></div></div>
+<div class="row"><button class="btn" id="next" disabled>Suivante →</button><button class="btn ghost" onclick="finish()">Terminer</button></div>`;
+document.getElementById('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,ok=j===q.a;
+document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('ok')});if(!ok)b.classList.add('bad');
+if(ok)S.score++;else S.miss.push(i);stats[i]={v:1,ok};store.set('stats313',stats);
+document.getElementById('fb').innerHTML=`<div class="expl"><b>${ok?'✔ Correct':'✘ Incorrect'}.</b> ${q.e?esc(q.e):''}</div>`;
+const n=document.getElementById('next');n.disabled=false;n.focus()};
+document.getElementById('next').onclick=()=>{S.k++;S.k<S.ids.length?show():finish()}}
+function finish(){const done=S.k+(document.querySelector('.opt:disabled')&&S.k<S.ids.length?1:0);const tot=Math.max(1,Math.min(done,S.ids.length));const pct=Math.round(100*S.score/tot);
+app.innerHTML=`<div class="card"><h2>Résultat</h2><div class="score">${S.score} / ${tot} <span class="mute">(${pct} %)</span></div>
+${S.miss.length?`<h3>À revoir</h3>${S.miss.map(i=>`<details><summary>${esc(Q[i].q)}</summary><p><b>Réponse :</b> ${esc(Q[i].o[Q[i].a])}</p>${Q[i].e?`<p class="mute">${esc(Q[i].e)}</p>`:''}</details>`).join('')}`:'<p>Aucune erreur. 🎯</p>'}
+<div class="row" style="margin-top:1rem"><button class="btn" onclick="go('quiz')">Nouveau quiz</button><button class="btn ghost" onclick="startWrong()">Revoir toutes mes erreurs</button></div></div>`}
+
+/* ---- CARTES ---- */
+let K=null;
+function cartes(c){c=c||0;const list=shuffle(C.filter(x=>!c||x[0]===c));K={list,k:0,flip:false,c};drawCard()}
+function drawCard(){const x=K.list[K.k];app.innerHTML=`<h1>Cartes</h1><div class="row">${[0,6,7,8].map(c=>`<button class="btn ${c===K.c?'':'ghost'}" onclick="cartes(${c})">${c?'Ch. '+c:'Toutes'}</button>`).join('')}</div>
+<p class="mute">Carte ${K.k+1} / ${K.list.length} · cliquer (ou Espace) pour retourner, ← → pour naviguer</p>
+<div class="card flash" id="fc"><div>${K.flip?`<span class="mute">${esc(x[1])}</span><br><br>${esc(x[2])}`:`<span class="tag t${x[0]}">Ch. ${x[0]}</span><br><br><b>${esc(x[1])}</b>`}</div></div>
+<div class="row"><button class="btn ghost" onclick="mv(-1)">← Précédente</button><button class="btn" onclick="mv(1)">Suivante →</button></div>`;
+document.getElementById('fc').onclick=()=>{K.flip=!K.flip;drawCard()}}
+function mv(d){K.k=(K.k+d+K.list.length)%K.list.length;K.flip=false;drawCard()}
+document.addEventListener('keydown',e=>{if(!K||!document.getElementById('fc'))return;if(e.key===' '){e.preventDefault();K.flip=!K.flip;drawCard()}if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+
+/* ---- DÉVELOPPEMENT ---- */
+function dev(){app.innerHTML=`<h1>Questions à développement</h1><p class="mute">Réponds par écrit ou à voix haute <b>avant</b> d'ouvrir la réponse modèle. Les 3 premières viennent des exercices du cours.</p>
+${D.map((d,i)=>`<div class="card"><span class="tag t${d.ch}">Ch. ${d.ch}</span><h3>${d.t}</h3><div>${d.q}</div><textarea rows="4" style="width:100%;margin-top:.6rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.5rem;font:inherit" placeholder="Ta réponse…"></textarea><details><summary>Réponse modèle</summary><div>${d.r}</div></details></div>`).join('')}`}
+
+accueil();
+</script>
+</body>
+</html>
