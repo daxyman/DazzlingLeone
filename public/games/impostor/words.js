@@ -1,66 +1,66 @@
-// Built-in categories. Each word is [français, English].
+// Built-in categories. Each word is [français, English, español].
 // To add a built-in category, copy one block and give it a new unique id.
 window.BUILTIN = [
-  { id: "b-animals", fr: "Animaux", en: "Animals", words: [
-    ["Chat","Cat"],["Chien","Dog"],["Éléphant","Elephant"],["Girafe","Giraffe"],["Pingouin","Penguin"],
-    ["Requin","Shark"],["Castor","Beaver"],["Orignal","Moose"],["Raton laveur","Raccoon"],["Serpent","Snake"],
-    ["Hibou","Owl"],["Kangourou","Kangaroo"],["Dauphin","Dolphin"],["Lion","Lion"],["Tortue","Turtle"],
-    ["Abeille","Bee"],["Pieuvre","Octopus"],["Ours polaire","Polar bear"],["Singe","Monkey"],["Cheval","Horse"],
-    ["Mouffette","Skunk"],["Écureuil","Squirrel"],["Crocodile","Crocodile"],["Flamant rose","Flamingo"]]},
-  { id: "b-food", fr: "Nourriture", en: "Food", words: [
-    ["Pizza","Pizza"],["Sushi","Sushi"],["Poutine","Poutine"],["Banane","Banana"],["Hamburger","Hamburger"],
-    ["Spaghetti","Spaghetti"],["Crêpe","Pancake"],["Taco","Taco"],["Croissant","Croissant"],["Fromage","Cheese"],
-    ["Popcorn","Popcorn"],["Chocolat","Chocolate"],["Soupe","Soup"],["Ananas","Pineapple"],["Œuf","Egg"],
-    ["Hot-dog","Hot dog"],["Tarte au sucre","Sugar pie"],["Bagel","Bagel"],["Pastèque","Watermelon"],["Frites","Fries"],
-    ["Beigne","Donut"],["Brocoli","Broccoli"],["Sirop d'érable","Maple syrup"],["Riz","Rice"]]},
-  { id: "b-jobs", fr: "Métiers", en: "Jobs", words: [
-    ["Médecin","Doctor"],["Pompier","Firefighter"],["Policier","Police officer"],["Enseignant","Teacher"],["Chef cuisinier","Chef"],
-    ["Pilote","Pilot"],["Dentiste","Dentist"],["Programmeur","Programmer"],["Plombier","Plumber"],["Astronaute","Astronaut"],
-    ["Avocat","Lawyer"],["Coiffeur","Hairdresser"],["Agriculteur","Farmer"],["Électricien","Electrician"],["Vétérinaire","Veterinarian"],
-    ["Journaliste","Journalist"],["Photographe","Photographer"],["Mécanicien","Mechanic"],["Infirmier","Nurse"],["Magicien","Magician"]]},
-  { id: "b-places", fr: "Lieux", en: "Places", words: [
-    ["Plage","Beach"],["Hôpital","Hospital"],["Aéroport","Airport"],["École","School"],["Cinéma","Movie theater"],
-    ["Bibliothèque","Library"],["Supermarché","Supermarket"],["Zoo","Zoo"],["Musée","Museum"],["Gym","Gym"],
-    ["Restaurant","Restaurant"],["Prison","Prison"],["Église","Church"],["Camping","Campsite"],["Aréna","Arena"],
-    ["Dépanneur","Convenience store"],["Parc d'attractions","Amusement park"],["Station de ski","Ski resort"],["Métro","Subway"],["Ferme","Farm"]]},
-  { id: "b-sports", fr: "Sports", en: "Sports", words: [
-    ["Hockey","Hockey"],["Soccer","Soccer"],["Basketball","Basketball"],["Tennis","Tennis"],["Natation","Swimming"],
-    ["Ski","Skiing"],["Boxe","Boxing"],["Golf","Golf"],["Baseball","Baseball"],["Football","Football"],
-    ["Volleyball","Volleyball"],["Escalade","Climbing"],["Planche à neige","Snowboarding"],["Cyclisme","Cycling"],["Badminton","Badminton"],
-    ["Curling","Curling"],["Patinage artistique","Figure skating"],["Karaté","Karate"],["Surf","Surfing"],["Bowling","Bowling"]]},
-  { id: "b-home", fr: "Objets de la maison", en: "Household objects", words: [
-    ["Frigo","Fridge"],["Brosse à dents","Toothbrush"],["Canapé","Couch"],["Lampe","Lamp"],["Micro-ondes","Microwave"],
-    ["Oreiller","Pillow"],["Miroir","Mirror"],["Aspirateur","Vacuum"],["Parapluie","Umbrella"],["Horloge","Clock"],
-    ["Télécommande","Remote"],["Grille-pain","Toaster"],["Douche","Shower"],["Ciseaux","Scissors"],["Balai","Broom"],
-    ["Lave-vaisselle","Dishwasher"],["Rideau","Curtain"],["Bougie","Candle"],["Tapis","Rug"],["Cafetière","Coffee maker"]]},
-  { id: "b-countries", fr: "Pays", en: "Countries", words: [
-    ["Canada","Canada"],["France","France"],["Japon","Japan"],["Brésil","Brazil"],["Mexique","Mexico"],
-    ["Italie","Italy"],["Égypte","Egypt"],["Australie","Australia"],["Chine","China"],["Inde","India"],
-    ["Espagne","Spain"],["Colombie","Colombia"],["Allemagne","Germany"],["Grèce","Greece"],["Maroc","Morocco"],
-    ["Islande","Iceland"],["Haïti","Haiti"],["Russie","Russia"],["Argentine","Argentina"],["Corée du Sud","South Korea"]]},
-  { id: "b-transport", fr: "Transport", en: "Transport", words: [
-    ["Avion","Airplane"],["Vélo","Bicycle"],["Autobus","Bus"],["Train","Train"],["Bateau","Boat"],
-    ["Hélicoptère","Helicopter"],["Motoneige","Snowmobile"],["Trottinette","Scooter"],["Fusée","Rocket"],["Taxi","Taxi"],
-    ["Sous-marin","Submarine"],["Canot","Canoe"],["Ambulance","Ambulance"],["Montgolfière","Hot-air balloon"],["Camion","Truck"],
-    ["Moto","Motorcycle"],["Tracteur","Tractor"],["Planche à roulettes","Skateboard"],["Téléphérique","Cable car"],["Traversier","Ferry"]]},
-  { id: "b-clothes", fr: "Vêtements", en: "Clothing", words: [
-    ["Tuque","Beanie"],["Mitaines","Mittens"],["Jeans","Jeans"],["Cravate","Tie"],["Pyjama","Pajamas"],
-    ["Bottes","Boots"],["Écharpe","Scarf"],["Casquette","Cap"],["Robe","Dress"],["Maillot de bain","Swimsuit"],
-    ["Chaussettes","Socks"],["Manteau","Coat"],["Ceinture","Belt"],["Lunettes de soleil","Sunglasses"],["Kangourou (hoodie)","Hoodie"],
-    ["Sandales","Sandals"],["Tablier","Apron"],["Gants","Gloves"],["Uniforme","Uniform"],["Costume","Suit"]]},
-  { id: "b-music", fr: "Instruments de musique", en: "Musical instruments", words: [
-    ["Guitare","Guitar"],["Piano","Piano"],["Batterie","Drums"],["Violon","Violin"],["Trompette","Trumpet"],
-    ["Flûte","Flute"],["Saxophone","Saxophone"],["Harpe","Harp"],["Accordéon","Accordion"],["Ukulélé","Ukulele"],
-    ["Violoncelle","Cello"],["Harmonica","Harmonica"],["Tambourin","Tambourine"],["Xylophone","Xylophone"],["Clarinette","Clarinet"],
-    ["Cuillères","Spoons"],["Banjo","Banjo"],["Synthétiseur","Synthesizer"],["Trombone","Trombone"],["Cornemuse","Bagpipes"]]},
-  { id: "b-tech", fr: "Informatique", en: "Tech", words: [
-    ["Clavier","Keyboard"],["Souris","Mouse"],["Routeur","Router"],["Mot de passe","Password"],["Virus","Virus"],
-    ["Pare-feu","Firewall"],["Base de données","Database"],["Serveur","Server"],["Clé USB","USB stick"],["Imprimante","Printer"],
-    ["Écran","Monitor"],["Wi-Fi","Wi-Fi"],["Carte graphique","Graphics card"],["Courriel","Email"],["Bogue","Bug"],
-    ["Nuage (cloud)","Cloud"],["Téléphone intelligent","Smartphone"],["Câble","Cable"],["Disque dur","Hard drive"],["Robot","Robot"]]},
-  { id: "b-quebec", fr: "Québec", en: "Quebec", words: [
-    ["Cabane à sucre","Sugar shack"],["Château Frontenac","Château Frontenac"],["Bonhomme Carnaval","Bonhomme Carnaval"],["Tire sur la neige","Maple taffy"],["Dépanneur","Dépanneur"],
-    ["Stade olympique","Olympic Stadium"],["Fleuve Saint-Laurent","St. Lawrence River"],["Canadiens","Canadiens"],["Tourtière","Tourtière"],["Mont Royal","Mount Royal"],
-    ["Cégep","Cégep"],["Déneigeuse","Snowplow"],["Saint-Jean-Baptiste","Saint-Jean-Baptiste Day"],["Pâté chinois","Shepherd's pie"],["Rocher Percé","Percé Rock"],
-    ["Cône orange","Orange cone"],["Hydro-Québec","Hydro-Québec"],["Bagel de Montréal","Montreal bagel"],["Chute Montmorency","Montmorency Falls"],["Igloo","Igloo"]]},
+  { id: "b-animals", fr: "Animaux", en: "Animals", es: "Animales", words: [
+    ["Chat","Cat","Gato"],["Chien","Dog","Perro"],["Éléphant","Elephant","Elefante"],["Girafe","Giraffe","Jirafa"],["Pingouin","Penguin","Pingüino"],
+    ["Requin","Shark","Tiburón"],["Castor","Beaver","Castor"],["Orignal","Moose","Alce"],["Raton laveur","Raccoon","Mapache"],["Serpent","Snake","Serpiente"],
+    ["Hibou","Owl","Búho"],["Kangourou","Kangaroo","Canguro"],["Dauphin","Dolphin","Delfín"],["Lion","Lion","León"],["Tortue","Turtle","Tortuga"],
+    ["Abeille","Bee","Abeja"],["Pieuvre","Octopus","Pulpo"],["Ours polaire","Polar bear","Oso polar"],["Singe","Monkey","Mono"],["Cheval","Horse","Caballo"],
+    ["Mouffette","Skunk","Zorrillo"],["Écureuil","Squirrel","Ardilla"],["Crocodile","Crocodile","Cocodrilo"],["Flamant rose","Flamingo","Flamenco"]]},
+  { id: "b-food", fr: "Nourriture", en: "Food", es: "Comida", words: [
+    ["Pizza","Pizza","Pizza"],["Sushi","Sushi","Sushi"],["Poutine","Poutine","Poutine"],["Banane","Banana","Banana"],["Hamburger","Hamburger","Hamburguesa"],
+    ["Spaghetti","Spaghetti","Espagueti"],["Crêpe","Pancake","Panqueque"],["Taco","Taco","Taco"],["Croissant","Croissant","Croissant"],["Fromage","Cheese","Queso"],
+    ["Popcorn","Popcorn","Palomitas"],["Chocolat","Chocolate","Chocolate"],["Soupe","Soup","Sopa"],["Ananas","Pineapple","Piña"],["Œuf","Egg","Huevo"],
+    ["Hot-dog","Hot dog","Perro caliente"],["Tarte au sucre","Sugar pie","Tarta de azúcar"],["Bagel","Bagel","Bagel"],["Pastèque","Watermelon","Sandía"],["Frites","Fries","Papas fritas"],
+    ["Beigne","Donut","Dona"],["Brocoli","Broccoli","Brócoli"],["Sirop d'érable","Maple syrup","Jarabe de arce"],["Riz","Rice","Arroz"]]},
+  { id: "b-jobs", fr: "Métiers", en: "Jobs", es: "Profesiones", words: [
+    ["Médecin","Doctor","Médico"],["Pompier","Firefighter","Bombero"],["Policier","Police officer","Policía"],["Enseignant","Teacher","Profesor"],["Chef cuisinier","Chef","Chef"],
+    ["Pilote","Pilot","Piloto"],["Dentiste","Dentist","Dentista"],["Programmeur","Programmer","Programador"],["Plombier","Plumber","Plomero"],["Astronaute","Astronaut","Astronauta"],
+    ["Avocat","Lawyer","Abogado"],["Coiffeur","Hairdresser","Peluquero"],["Agriculteur","Farmer","Agricultor"],["Électricien","Electrician","Electricista"],["Vétérinaire","Veterinarian","Veterinario"],
+    ["Journaliste","Journalist","Periodista"],["Photographe","Photographer","Fotógrafo"],["Mécanicien","Mechanic","Mecánico"],["Infirmier","Nurse","Enfermero"],["Magicien","Magician","Mago"]]},
+  { id: "b-places", fr: "Lieux", en: "Places", es: "Lugares", words: [
+    ["Plage","Beach","Playa"],["Hôpital","Hospital","Hospital"],["Aéroport","Airport","Aeropuerto"],["École","School","Escuela"],["Cinéma","Movie theater","Cine"],
+    ["Bibliothèque","Library","Biblioteca"],["Supermarché","Supermarket","Supermercado"],["Zoo","Zoo","Zoológico"],["Musée","Museum","Museo"],["Gym","Gym","Gimnasio"],
+    ["Restaurant","Restaurant","Restaurante"],["Prison","Prison","Cárcel"],["Église","Church","Iglesia"],["Camping","Campsite","Campamento"],["Aréna","Arena","Pista de hielo"],
+    ["Dépanneur","Convenience store","Tienda de la esquina"],["Parc d'attractions","Amusement park","Parque de diversiones"],["Station de ski","Ski resort","Estación de esquí"],["Métro","Subway","Metro"],["Ferme","Farm","Granja"]]},
+  { id: "b-sports", fr: "Sports", en: "Sports", es: "Deportes", words: [
+    ["Hockey","Hockey","Hockey"],["Soccer","Soccer","Fútbol"],["Basketball","Basketball","Baloncesto"],["Tennis","Tennis","Tenis"],["Natation","Swimming","Natación"],
+    ["Ski","Skiing","Esquí"],["Boxe","Boxing","Boxeo"],["Golf","Golf","Golf"],["Baseball","Baseball","Béisbol"],["Football","Football","Fútbol americano"],
+    ["Volleyball","Volleyball","Voleibol"],["Escalade","Climbing","Escalada"],["Planche à neige","Snowboarding","Snowboard"],["Cyclisme","Cycling","Ciclismo"],["Badminton","Badminton","Bádminton"],
+    ["Curling","Curling","Curling"],["Patinage artistique","Figure skating","Patinaje artístico"],["Karaté","Karate","Karate"],["Surf","Surfing","Surf"],["Bowling","Bowling","Boliche"]]},
+  { id: "b-home", fr: "Objets de la maison", en: "Household objects", es: "Objetos de la casa", words: [
+    ["Frigo","Fridge","Refrigerador"],["Brosse à dents","Toothbrush","Cepillo de dientes"],["Canapé","Couch","Sofá"],["Lampe","Lamp","Lámpara"],["Micro-ondes","Microwave","Microondas"],
+    ["Oreiller","Pillow","Almohada"],["Miroir","Mirror","Espejo"],["Aspirateur","Vacuum","Aspiradora"],["Parapluie","Umbrella","Paraguas"],["Horloge","Clock","Reloj"],
+    ["Télécommande","Remote","Control remoto"],["Grille-pain","Toaster","Tostadora"],["Douche","Shower","Ducha"],["Ciseaux","Scissors","Tijeras"],["Balai","Broom","Escoba"],
+    ["Lave-vaisselle","Dishwasher","Lavavajillas"],["Rideau","Curtain","Cortina"],["Bougie","Candle","Vela"],["Tapis","Rug","Alfombra"],["Cafetière","Coffee maker","Cafetera"]]},
+  { id: "b-countries", fr: "Pays", en: "Countries", es: "Países", words: [
+    ["Canada","Canada","Canadá"],["France","France","Francia"],["Japon","Japan","Japón"],["Brésil","Brazil","Brasil"],["Mexique","Mexico","México"],
+    ["Italie","Italy","Italia"],["Égypte","Egypt","Egipto"],["Australie","Australia","Australia"],["Chine","China","China"],["Inde","India","India"],
+    ["Espagne","Spain","España"],["Colombie","Colombia","Colombia"],["Allemagne","Germany","Alemania"],["Grèce","Greece","Grecia"],["Maroc","Morocco","Marruecos"],
+    ["Islande","Iceland","Islandia"],["Haïti","Haiti","Haití"],["Russie","Russia","Rusia"],["Argentine","Argentina","Argentina"],["Corée du Sud","South Korea","Corea del Sur"]]},
+  { id: "b-transport", fr: "Transport", en: "Transport", es: "Transporte", words: [
+    ["Avion","Airplane","Avión"],["Vélo","Bicycle","Bicicleta"],["Autobus","Bus","Autobús"],["Train","Train","Tren"],["Bateau","Boat","Barco"],
+    ["Hélicoptère","Helicopter","Helicóptero"],["Motoneige","Snowmobile","Moto de nieve"],["Trottinette","Scooter","Scooter"],["Fusée","Rocket","Cohete"],["Taxi","Taxi","Taxi"],
+    ["Sous-marin","Submarine","Submarino"],["Canot","Canoe","Canoa"],["Ambulance","Ambulance","Ambulancia"],["Montgolfière","Hot-air balloon","Globo aerostático"],["Camion","Truck","Camión"],
+    ["Moto","Motorcycle","Motocicleta"],["Tracteur","Tractor","Tractor"],["Planche à roulettes","Skateboard","Patineta"],["Téléphérique","Cable car","Teleférico"],["Traversier","Ferry","Ferry"]]},
+  { id: "b-clothes", fr: "Vêtements", en: "Clothing", es: "Ropa", words: [
+    ["Tuque","Beanie","Gorro de lana"],["Mitaines","Mittens","Mitones"],["Jeans","Jeans","Jeans"],["Cravate","Tie","Corbata"],["Pyjama","Pajamas","Pijama"],
+    ["Bottes","Boots","Botas"],["Écharpe","Scarf","Bufanda"],["Casquette","Cap","Gorra"],["Robe","Dress","Vestido"],["Maillot de bain","Swimsuit","Traje de baño"],
+    ["Chaussettes","Socks","Calcetines"],["Manteau","Coat","Abrigo"],["Ceinture","Belt","Cinturón"],["Lunettes de soleil","Sunglasses","Gafas de sol"],["Kangourou (hoodie)","Hoodie","Sudadera con capucha"],
+    ["Sandales","Sandals","Sandalias"],["Tablier","Apron","Delantal"],["Gants","Gloves","Guantes"],["Uniforme","Uniform","Uniforme"],["Costume","Suit","Traje"]]},
+  { id: "b-music", fr: "Instruments de musique", en: "Musical instruments", es: "Instrumentos musicales", words: [
+    ["Guitare","Guitar","Guitarra"],["Piano","Piano","Piano"],["Batterie","Drums","Batería"],["Violon","Violin","Violín"],["Trompette","Trumpet","Trompeta"],
+    ["Flûte","Flute","Flauta"],["Saxophone","Saxophone","Saxofón"],["Harpe","Harp","Arpa"],["Accordéon","Accordion","Acordeón"],["Ukulélé","Ukulele","Ukelele"],
+    ["Violoncelle","Cello","Violonchelo"],["Harmonica","Harmonica","Armónica"],["Tambourin","Tambourine","Pandereta"],["Xylophone","Xylophone","Xilófono"],["Clarinette","Clarinet","Clarinete"],
+    ["Cuillères","Spoons","Cucharas"],["Banjo","Banjo","Banjo"],["Synthétiseur","Synthesizer","Sintetizador"],["Trombone","Trombone","Trombón"],["Cornemuse","Bagpipes","Gaita"]]},
+  { id: "b-tech", fr: "Informatique", en: "Tech", es: "Informática", words: [
+    ["Clavier","Keyboard","Teclado"],["Souris","Mouse","Ratón"],["Routeur","Router","Router"],["Mot de passe","Password","Contraseña"],["Virus","Virus","Virus"],
+    ["Pare-feu","Firewall","Cortafuegos"],["Base de données","Database","Base de datos"],["Serveur","Server","Servidor"],["Clé USB","USB stick","Memoria USB"],["Imprimante","Printer","Impresora"],
+    ["Écran","Monitor","Monitor"],["Wi-Fi","Wi-Fi","Wi-Fi"],["Carte graphique","Graphics card","Tarjeta gráfica"],["Courriel","Email","Correo electrónico"],["Bogue","Bug","Error (bug)"],
+    ["Nuage (cloud)","Cloud","Nube"],["Téléphone intelligent","Smartphone","Teléfono inteligente"],["Câble","Cable","Cable"],["Disque dur","Hard drive","Disco duro"],["Robot","Robot","Robot"]]},
+  { id: "b-quebec", fr: "Québec", en: "Quebec", es: "Quebec", words: [
+    ["Cabane à sucre","Sugar shack","Cabaña de azúcar"],["Château Frontenac","Château Frontenac","Château Frontenac"],["Bonhomme Carnaval","Bonhomme Carnaval","Bonhomme Carnaval"],["Tire sur la neige","Maple taffy","Caramelo de arce en la nieve"],["Dépanneur","Dépanneur","Dépanneur"],
+    ["Stade olympique","Olympic Stadium","Estadio Olímpico"],["Fleuve Saint-Laurent","St. Lawrence River","Río San Lorenzo"],["Canadiens","Canadiens","Canadiens"],["Tourtière","Tourtière","Tourtière"],["Mont Royal","Mount Royal","Mont Royal"],
+    ["Cégep","Cégep","Cégep"],["Déneigeuse","Snowplow","Quitanieves"],["Saint-Jean-Baptiste","Saint-Jean-Baptiste Day","Fiesta de San Juan Bautista"],["Pâté chinois","Shepherd's pie","Pastel de carne y papa (pâté chinois)"],["Rocher Percé","Percé Rock","Roca Percé"],
+    ["Cône orange","Orange cone","Cono naranja"],["Hydro-Québec","Hydro-Québec","Hydro-Québec"],["Bagel de Montréal","Montreal bagel","Bagel de Montreal"],["Chute Montmorency","Montmorency Falls","Cataratas Montmorency"],["Igloo","Igloo","Iglú"]]},
 ];
