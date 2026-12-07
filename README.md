@@ -6,6 +6,7 @@ One Cloudflare Worker serves the whole site. It works like neal.fun: a home page
 dazzlingleone.com/                  -> home page: school | games | projects
 dazzlingleone.com/school/420-313/   -> 420-313 study site
 dazzlingleone.com/games/impostor/   -> Impostor game
+dazzlingleone.com/games/who-am-i/   -> Who Am I? game
 dazzlingleone.com/#projects/<id>    -> page for one GitHub project
 ```
 
@@ -22,6 +23,7 @@ public/content.js         EVERYTHING listed on the home page  <- edit this
 public/404.html           page shown for unknown URLs
 public/school/420-313/    the 420-313 study site
 public/games/impostor/    the Impostor game
+public/games/who-am-i/    the Who Am I? game (characters.js = character lists)
 ```
 
 Each folder in `public/` becomes a URL. Its `index.html` is the page.
@@ -45,6 +47,10 @@ Commit. Cloudflare redeploys in about a minute.
 | Temporary | the browser tab (`sessionStorage`) | this phone only | until the tab closes |
 
 Creating, editing or deleting a permanent category requires the **edit code**, a Worker secret called `EDIT_CODE`. Anyone can play, but only people with the code can change the shared list.
+
+## Languages (FR / EN / ES)
+
+Both games have a language menu. Interface text is in `T` at the top of each `app.js`. Impostor words are `["français", "English", "español"]` in `words.js`. In `characters.js`, a name is `"Goku"` if it never changes, or `L("français", "English", "español")`. Custom categories and characters are never translated.
 
 ## Test locally (optional)
 

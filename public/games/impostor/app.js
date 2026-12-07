@@ -2,9 +2,11 @@
 // Plain JavaScript, no framework: state object + render functions that rebuild each screen.
 "use strict";
 
-/* ---------- Texts (FR / EN) ---------- */
+/* ---------- Texts (FR / EN / ES) ---------- */
+const LANGS = ["fr", "en", "es"]; // same order as the words in words.js
 const T = {
   fr: {
+    title: "IMPOSTEUR", language: "Langue",
     tabGame: "Partie", tabCats: "Catégories", tabScores: "Pointage",
     players: "Joueurs", addPlayer: "Ajouter", playerPh: "Nom du joueur", minPlayers: "Minimum 3 joueurs.",
     impostors: "Imposteurs", categories: "Catégories", nSelected: "{0} sélectionnée(s)", choose: "Choisir",
@@ -41,6 +43,7 @@ const T = {
     e_generic: "Erreur : {0}",
   },
   en: {
+    title: "IMPOSTOR", language: "Language",
     tabGame: "Game", tabCats: "Categories", tabScores: "Scores",
     players: "Players", addPlayer: "Add", playerPh: "Player name", minPlayers: "At least 3 players.",
     impostors: "Impostors", categories: "Categories", nSelected: "{0} selected", choose: "Choose",
@@ -76,6 +79,43 @@ const T = {
     e_kv_not_bound: "KV storage isn't bound to the Worker.", e_code_required: "Enter the edit code.",
     e_generic: "Error: {0}",
   },
+  es: {
+    title: "IMPOSTOR", language: "Idioma",
+    tabGame: "Partida", tabCats: "Categorías", tabScores: "Puntos",
+    players: "Jugadores", addPlayer: "Agregar", playerPh: "Nombre del jugador", minPlayers: "Mínimo 3 jugadores.",
+    impostors: "Impostores", categories: "Categorías", nSelected: "{0} seleccionada(s)", choose: "Elegir",
+    options: "Opciones", showCatAll: "Todos ven la categoría", impHint: "El impostor ve la categoría (pista)",
+    timer: "Temporizador de discusión", off: "No", start: "Empezar",
+    errPlayers: "Agrega al menos 3 jugadores.", errCats: "Elige al menos una categoría con palabras.",
+    passTo: "Pásale el teléfono a", seeRole: "Soy {0} — ver mi rol", hideNext: "Ocultar y pasar",
+    hideStart: "Ocultar y empezar", youAreImp: "Eres el IMPOSTOR", noHint: "Sin pistas. ¡Buena suerte!",
+    category: "Categoría: {0}", nImps: "Hay {0} impostores en esta ronda.", secretWord: "La palabra secreta",
+    starts: "Empieza {0}", rules: "Por turnos, cada uno dice una palabra relacionada con la palabra secreta, de 2 a 4 vueltas. Luego discutan y señalen al impostor a la cuenta de tres.",
+    reveal: "Revelar al impostor", cancelRound: "Cancelar la ronda", pause: "Pausa", resume: "Continuar", reset: "Reiniciar", go: "Iniciar", timeUp: "¡Se acabó el tiempo!",
+    impWas: "El impostor era", impsWere: "Los impostores eran", theWord: "La palabra era",
+    whatHappened: "¿Qué pasó?", caught: "El grupo lo descubrió (+1 a cada inocente)",
+    escaped: "El impostor se escapó (+2)", guessed: "El impostor adivinó la palabra (+3)", pointsGiven: "Puntos agregados.",
+    newRound: "Nueva ronda", backSetup: "Volver a la configuración",
+    newCat: "Nueva categoría", editCat: "Editar la categoría", catName: "Nombre", catNamePh: "Ej.: Películas de Navidad",
+    catWords: "Palabras (una por línea o separadas por comas)", nWords: "{0} palabra(s)",
+    permanent: "Permanente", temporary: "Temporal",
+    permHelp: "Permanente: guardada en el servidor, visible en todos los dispositivos.",
+    tempHelp: "Temporal: solo en este dispositivo, se borra al cerrar la pestaña.",
+    editCode: "Código de edición", editCodePh: "Código para cambiar las categorías permanentes",
+    codeSaved: "Código de edición guardado en este dispositivo.", forget: "Olvidar",
+    save: "Guardar", cancel: "Cancelar", edit: "Editar", del: "Eliminar", sure: "¿Seguro?",
+    makePerm: "→ permanente", all: "Todas", none: "Ninguna",
+    grpPerm: "Permanentes", grpTemp: "Temporales (esta pestaña)", grpBuiltin: "Incluidas",
+    loading: "Cargando…", offline: "Servidor inaccesible: las categorías permanentes no están disponibles.",
+    emptyPerm: "Todavía no hay categorías permanentes.", emptyTemp: "No hay categorías temporales.",
+    tagPerm: "perm.", tagTemp: "temp.", saved: "Guardado.",
+    scores: "Puntos", noScores: "Todavía no hay puntos.", resetScores: "Reiniciar a cero",
+    e_bad_code: "Código de edición incorrecto.", e_edit_code_not_configured: "El servidor no tiene un código de edición (EDIT_CODE) configurado.",
+    e_need_two_words: "Se necesitan al menos 2 palabras diferentes.", e_name_required: "Ponle un nombre a la categoría.",
+    e_too_many_categories: "Demasiadas categorías (máx. 200).", e_network: "Error de red. Inténtalo de nuevo.",
+    e_kv_not_bound: "El almacenamiento KV no está conectado al Worker.", e_code_required: "Escribe el código de edición.",
+    e_generic: "Error: {0}",
+  },
 };
 
 /* ---------- Storage helpers (never crash if storage is blocked) ---------- */
@@ -91,8 +131,10 @@ const store = {
 
 /* ---------- State ---------- */
 const saved = store.get("localStorage", "imp.settings", {});
+const browserLang = (navigator.language || "").slice(0, 2);
 const S = {
-  lang: saved.lang || "fr",
+  // Last choice, else the browser's language, else French.
+  lang: [saved.lang, browserLang].find((l) => LANGS.includes(l)) || "fr",
   players: Array.isArray(saved.players) ? saved.players : [],
   impostors: saved.impostors || 1,
   showCatAll: saved.showCatAll ?? true,
@@ -161,7 +203,7 @@ function confirmBtn(label, action, cls = "small") {
 /* ---------- Categories ---------- */
 // Every category in one shape: {key, name, words, kind, id}
 function allCats() {
-  const i = S.lang === "fr" ? 0 : 1;
+  const i = LANGS.indexOf(S.lang);
   return [
     ...S.perm.map((c) => ({ key: "p:" + c.id, id: c.id, name: c.name, words: c.words, kind: "perm" })),
     ...S.temp.map((c) => ({ key: c.id, id: c.id, name: c.name, words: c.words, kind: "temp" })),
@@ -213,13 +255,17 @@ function show(view) {
   for (const v of VIEWS) $("view-" + v).classList.toggle("hidden", v !== view);
   const inMenu = ["setup", "cats", "scores"].includes(view);
   $("tabs").classList.toggle("hidden", !inMenu);
-  $("langBtn").classList.toggle("hidden", !inMenu);
+  $("lang").classList.toggle("hidden", !inMenu);
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === view));
 }
 
 function render() {
   document.documentElement.lang = S.lang;
-  $("langBtn").textContent = S.lang === "fr" ? "EN" : "FR";
+  $("lang").value = S.lang;
+  $("lang").setAttribute("aria-label", t("language"));
+  $("title1").textContent = t("title").slice(0, 5); // white part
+  $("title2").textContent = t("title").slice(5);    // red part
+  document.title = t("title") + " · dazzlingLeone";
   document.querySelectorAll("[data-i18n]").forEach((n) => (n.textContent = t(n.dataset.i18n)));
   if (S.round) {
     if (S.round.phase === "reveal") renderReveal();
@@ -284,7 +330,7 @@ function renderSetup() {
         el("select", { style: "width:auto", onchange: (e) => { S.timerMin = +e.target.value; persist(); } },
           [0, 1, 2, 3, 5, 8].map((m) => el("option", { value: m, selected: S.timerMin === m || null }, m ? m + " min" : t("off")))))),
 
-    errs.length ? el("p", { class: "err" }, errs.join(" ")) : null,
+    errs.length ? el("p", { class: "err" }, errs.join(" ")) : "", // "" and not null: replaceChildren(null) prints "null"
     el("button", { type: "button", class: "primary big", disabled: errs.length > 0, onclick: startRound }, t("start")),
   );
 }
@@ -350,7 +396,7 @@ function renderPlay() {
             render();
           } }, S.timer ? t("pause") : (r.timeLeft < S.timerMin * 60 ? t("resume") : t("go"))),
           el("button", { type: "button", onclick: () => { stopTimer(); r.timeLeft = S.timerMin * 60; render(); } }, t("reset"))))
-    : null;
+    : "";
   v.replaceChildren(
     el("div", { class: "card center" },
       el("div", { class: "who" }, t("starts", r.players[r.starter])),
@@ -530,7 +576,7 @@ function renderCats() {
 function alertInline(msg) { const n = $("catMsg"); if (n) { n.textContent = msg; n.className = "grow err"; } }
 
 /* ---------- Boot ---------- */
-$("langBtn").addEventListener("click", () => { S.lang = S.lang === "fr" ? "en" : "fr"; persist(); render(); });
+$("lang").addEventListener("change", (e) => { S.lang = e.target.value; persist(); render(); });
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; S.editing = null; render(); }));
 render();
 loadPerm();

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121a24">
+<title>Who Am I? · dazzlingLeone</title>
+<meta name="description" content="Party game: the host gives everyone a secret character. Ask questions, earn points, guess who you are.">
+<meta property="og:title" content="Who Am I?">
+<meta property="og:description" content="Ask questions, earn points, guess your secret character.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤔</text></svg>">
+<style>
+  :root {
+    --bg: #121a24; --panel: #1b2633; --panel2: #263445; --line: #3a4b60;
+    --text: #eef3f8; --muted: #a3b2c4; --accent: #ffc145; --on-accent: #241a00; --ok: #4fc3a1; --err: #ff8d8d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent;
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  header a { color: inherit; text-decoration: none; font-size: 1.5rem; padding: 6px 10px 6px 0; }
+  header select { width: auto; }
+  h1 { flex: 1; font-size: 1.5rem; margin: 0; color: var(--accent); }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  label { display: block; margin: 12px 0 6px; font-weight: 600; }
+  label:first-child { margin-top: 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .spaced { margin-top: 12px; }
+  .stack { display: grid; gap: 10px; }
+  .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .note { color: var(--accent); }
+  .err { color: var(--err); min-height: 1.45em; margin: 0 0 8px; }
+  .center { text-align: center; }
+  input, textarea, select { width: 100%; min-height: 44px; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; }
+  textarea { min-height: 130px; resize: vertical; }
+  button { min-height: 44px; font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+  button.ok { border-color: var(--ok); color: var(--ok); }
+  button.big { width: 100%; padding: 14px; font-size: 1.1rem; }
+  button.ghost { background: transparent; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { display: inline-flex; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding-left: 14px; }
+  .chip button { min-width: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 1.2rem; }
+  .cat { display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 8px; text-align: left; }
+  .cat.on { border-color: var(--accent); }
+  .box { flex: none; width: 22px; height: 22px; border: 2px solid var(--muted); border-radius: 6px; display: grid; place-items: center; font-size: 14px; }
+  .cat.on .box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .gate { min-height: 60dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; }
+  .who { font-size: 1.9rem; font-weight: 800; overflow-wrap: anywhere; }
+  .trophy { font-size: 3rem; }
+  .char { margin: 8px 0 12px; font-size: 1.35rem; font-weight: 800; color: var(--accent); overflow-wrap: anywhere; }
+  .char small { display: block; font-size: .9rem; font-weight: 400; color: var(--muted); }
+  .pt { min-width: 72px; min-height: 52px; font-size: 1.3rem; }
+  .score { text-align: center; font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 8px 4px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  td:last-child { text-align: right; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="/#games" aria-label="dazzlingLeone">←</a>
+    <h1 id="title">Who Am I?</h1>
+    <select id="lang">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+  </header>
+  <div id="app"></div>
+</main>
+<script src="characters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

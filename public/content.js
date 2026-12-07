@@ -52,6 +52,14 @@ window.SITE = {
       isNew: true,
     },
     {
+      title: "Who Am I?",
+      blurb: "Ask questions, earn points, guess your secret character. FR / EN / ES.",
+      href: "/games/who-am-i/",
+      emoji: "🤔",
+      color: "#fff0c9",
+      isNew: true,
+    },
+    {
       title: "Next game",
       blurb: "Coming soon.",
       emoji: "🎲",
