@@ -1,102 +1,90 @@
-// Who Am I? — one device, held by the host.
-// The host sees everyone's secret character and a private point counter.
-// A player wins by guessing their character or by reaching the target score.
+// Who Am I? — one device, passed around.
+// Each player secretly chooses a character (types anyone, or picks from the lists).
+// The host then keeps the device: they see every character and a private point counter.
+// A player wins by guessing an opponent's character or by reaching the target score.
 //
-// Screens: setup -> gate ("pass the screen to the host") -> assign -> play -> result
+// Screens: setup -> (gate -> pick) for each player -> gate -> play (host) -> result
+//
+// Nothing is saved: everything lives in S, so leaving or reloading the page starts from zero.
 "use strict";
 
 /* ---------- Texts (FR / EN / ES) ---------- */
 const T = {
   fr: {
-    title: "Qui suis-je?", players: "Joueurs", playerPh: "Nom du joueur", add: "Ajouter", remove: "Retirer {0}",
-    host: "Meneur (seul à voir l'écran)", target: "Points pour gagner", lists: "Listes de personnages (mélange permis)",
-    custom: "Personnalisée", customLabel: "Tes personnages (un par ligne ou séparés par des virgules)",
-    customHelp: "Enregistrés sur cet appareil.", start: "Commencer",
-    errPlayers: "Il faut au moins 3 joueurs : 1 meneur et 2 qui devinent.", errTarget: "Entre un nombre de points de 1 à 999.",
-    errPool: "Pas assez de personnages : il en faut au moins {0}.",
+    title: "Qui suis-je?", language: "Langue", reset: "↺ Effacer", resetHelp: "Tout effacer et recommencer à zéro", sure: "Sûr?",
+    players: "Joueurs", playerPh: "Nom du joueur", add: "Ajouter", remove: "Retirer {0}",
+    host: "Meneur (voit tout et donne les points)", target: "Points pour gagner", other: "Autre nombre de points",
+    lists: "Listes où piger (mélange permis)", custom: "Personnalisée",
+    customLabel: "Tes personnages (un par ligne ou séparés par des virgules)", start: "Commencer",
+    errPlayers: "Il faut au moins 3 joueurs : 1 meneur et 2 adversaires.", errTarget: "Entre un nombre de points de 1 à 999.",
     passTo: "Passe l'écran à", lookAway: "Les autres ne doivent pas regarder!", open: "Je suis {0} — voir l'écran",
-    assignTitle: "Personnages secrets", assignHelp: "Tirés au hasard. Relance ou choisis toi-même si tu veux.",
-    reroll: "🎲 Relancer", pick: "Choisir pour {0}", begin: "Lancer la partie",
-    playHelp: "Premier à {0} points, ou premier à deviner son personnage. Tu donnes les points à qui tu veux.",
-    plus: "Ajouter un point à {0}", minus: "Enlever un point à {0}", guessed: "✅ A deviné!", sure: "Sûr?",
-    hide: "🙈 Cacher l'écran", quit: "Annuler la manche",
-    wins: "{0} gagne!", byGuess: "A deviné son personnage.", byPoints: "A atteint {0} points.",
+    pickTitle: "{0}, choisis ton personnage", pickHelp: "Garde-le secret : les autres joueurs vont essayer de le deviner.",
+    pickLabel: "Écris n'importe quel personnage", pickPh: "Ex. : Gojo", pickList: "Ou choisis dans les listes",
+    pickNone: "— choisir —", random: "🎲 Au hasard", pickDone: "Confirmer et cacher",
+    playHelp: "Premier à {0} points, ou premier à deviner le personnage d'un adversaire. Tu donnes les points à qui tu veux.",
+    secret: "Personnage secret", plus: "Ajouter un point à {0}", minus: "Enlever un point à {0}", guessed: "✅ {0} a deviné un adversaire",
+    hide: "🙈 Cacher l'écran", quit: "Arrêter et changer les paramètres",
+    wins: "{0} gagne!", byGuess: "A deviné le personnage d'un adversaire.", byPoints: "A atteint {0} points.",
     everyone: "Tout le monde", next: "Nouvelle manche — meneur : {0}", again: "Rejouer avec le même meneur",
-    undo: "↩ Erreur, reprendre la manche", settings: "Retour aux paramètres", language: "Langue",
+    undo: "↩ Erreur, reprendre la manche", settings: "Changer les joueurs ou les paramètres",
   },
   en: {
-    title: "Who Am I?", players: "Players", playerPh: "Player name", add: "Add", remove: "Remove {0}",
-    host: "Host (the only one who sees the screen)", target: "Points to win", lists: "Character lists (mix as many as you like)",
-    custom: "Custom", customLabel: "Your characters (one per line or comma-separated)",
-    customHelp: "Saved on this device.", start: "Start",
-    errPlayers: "You need at least 3 players: 1 host and 2 guessers.", errTarget: "Enter a number of points from 1 to 999.",
-    errPool: "Not enough characters: you need at least {0}.",
+    title: "Who Am I?", language: "Language", reset: "↺ Reset", resetHelp: "Erase everything and start from zero", sure: "Sure?",
+    players: "Players", playerPh: "Player name", add: "Add", remove: "Remove {0}",
+    host: "Host (sees everything and gives the points)", target: "Points to win", other: "Another number of points",
+    lists: "Lists to pick from (mix as many as you like)", custom: "Custom",
+    customLabel: "Your characters (one per line or comma-separated)", start: "Start",
+    errPlayers: "You need at least 3 players: 1 host and 2 opponents.", errTarget: "Enter a number of points from 1 to 999.",
     passTo: "Pass the screen to", lookAway: "Everyone else, look away!", open: "I'm {0} — show the screen",
-    assignTitle: "Secret characters", assignHelp: "Drawn at random. Reroll or pick one yourself if you want.",
-    reroll: "🎲 Reroll", pick: "Choose for {0}", begin: "Start the game",
-    playHelp: "First to {0} points, or first to guess their character. You give points to whoever you want.",
-    plus: "Add a point to {0}", minus: "Remove a point from {0}", guessed: "✅ Guessed it!", sure: "Sure?",
-    hide: "🙈 Hide the screen", quit: "Cancel round",
-    wins: "{0} wins!", byGuess: "Guessed their character.", byPoints: "Reached {0} points.",
+    pickTitle: "{0}, choose your character", pickHelp: "Keep it secret: the other players will try to guess it.",
+    pickLabel: "Type any character", pickPh: "e.g. Gojo", pickList: "Or choose from the lists",
+    pickNone: "— choose —", random: "🎲 Random", pickDone: "Confirm and hide",
+    playHelp: "First to {0} points, or first to guess an opponent's character. You give points to whoever you want.",
+    secret: "Secret character", plus: "Add a point to {0}", minus: "Remove a point from {0}", guessed: "✅ {0} guessed an opponent",
+    hide: "🙈 Hide the screen", quit: "Stop and change settings",
+    wins: "{0} wins!", byGuess: "Guessed an opponent's character.", byPoints: "Reached {0} points.",
     everyone: "Everyone", next: "New round — host: {0}", again: "Play again with the same host",
-    undo: "↩ Mistake, resume the round", settings: "Back to settings", language: "Language",
+    undo: "↩ Mistake, resume the round", settings: "Change players or settings",
   },
   es: {
-    title: "¿Quién soy?", players: "Jugadores", playerPh: "Nombre del jugador", add: "Agregar", remove: "Quitar a {0}",
-    host: "Anfitrión (el único que ve la pantalla)", target: "Puntos para ganar", lists: "Listas de personajes (se pueden mezclar)",
-    custom: "Personalizada", customLabel: "Tus personajes (uno por línea o separados por comas)",
-    customHelp: "Se guardan en este dispositivo.", start: "Empezar",
-    errPlayers: "Se necesitan al menos 3 jugadores: 1 anfitrión y 2 que adivinan.", errTarget: "Escribe una cantidad de puntos de 1 a 999.",
-    errPool: "No hay suficientes personajes: se necesitan al menos {0}.",
+    title: "¿Quién soy?", language: "Idioma", reset: "↺ Borrar", resetHelp: "Borrar todo y empezar de cero", sure: "¿Seguro?",
+    players: "Jugadores", playerPh: "Nombre del jugador", add: "Agregar", remove: "Quitar a {0}",
+    host: "Anfitrión (ve todo y da los puntos)", target: "Puntos para ganar", other: "Otra cantidad de puntos",
+    lists: "Listas para elegir (se pueden mezclar)", custom: "Personalizada",
+    customLabel: "Tus personajes (uno por línea o separados por comas)", start: "Empezar",
+    errPlayers: "Se necesitan al menos 3 jugadores: 1 anfitrión y 2 rivales.", errTarget: "Escribe una cantidad de puntos de 1 a 999.",
     passTo: "Pásale la pantalla a", lookAway: "¡Los demás no pueden mirar!", open: "Soy {0} — ver la pantalla",
-    assignTitle: "Personajes secretos", assignHelp: "Elegidos al azar. Puedes cambiarlos o elegirlos tú.",
-    reroll: "🎲 Cambiar", pick: "Elegir para {0}", begin: "Empezar la partida",
-    playHelp: "Gana quien llegue primero a {0} puntos o adivine su personaje. Tú das los puntos a quien quieras.",
-    plus: "Dar un punto a {0}", minus: "Quitar un punto a {0}", guessed: "✅ ¡Adivinó!", sure: "¿Seguro?",
-    hide: "🙈 Ocultar la pantalla", quit: "Cancelar la ronda",
-    wins: "¡{0} gana!", byGuess: "Adivinó su personaje.", byPoints: "Llegó a {0} puntos.",
+    pickTitle: "{0}, elige tu personaje", pickHelp: "Mantenlo en secreto: los demás van a intentar adivinarlo.",
+    pickLabel: "Escribe cualquier personaje", pickPh: "Ej.: Gojo", pickList: "O elige de las listas",
+    pickNone: "— elegir —", random: "🎲 Al azar", pickDone: "Confirmar y ocultar",
+    playHelp: "Gana quien llegue primero a {0} puntos o adivine el personaje de un rival. Tú das los puntos a quien quieras.",
+    secret: "Personaje secreto", plus: "Dar un punto a {0}", minus: "Quitar un punto a {0}", guessed: "✅ {0} adivinó a un rival",
+    hide: "🙈 Ocultar la pantalla", quit: "Parar y cambiar la configuración",
+    wins: "¡{0} gana!", byGuess: "Adivinó el personaje de un rival.", byPoints: "Llegó a {0} puntos.",
     everyone: "Todos", next: "Nueva ronda — anfitrión: {0}", again: "Jugar otra vez con el mismo anfitrión",
-    undo: "↩ Error, seguir con la ronda", settings: "Volver a la configuración", language: "Idioma",
+    undo: "↩ Error, seguir con la ronda", settings: "Cambiar jugadores o configuración",
   },
-};
-
-/* ---------- Storage (never crash if storage is blocked) ---------- */
-const store = {
-  get(area, key, fallback) {
-    try { const v = window[area].getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
-  },
-  set(area, key, value) { try { window[area].setItem(key, JSON.stringify(value)); } catch { /* ignore */ } },
 };
 
 /* ---------- State ---------- */
-const saved = store.get("localStorage", "who.settings", {});
-const browserLang = (navigator.language || "").slice(0, 2);
-const S = {
-  lang: T[saved.lang] ? saved.lang : T[browserLang] ? browserLang : "fr",
-  players: saved.players || [],
-  host: saved.host || "",
-  target: saved.target || 10,
-  lists: new Set(saved.lists || ["cartoon", "anime", "irl"]),
-  custom: saved.custom || "",                                  // raw text of the custom list
-  used: new Set(store.get("sessionStorage", "who.used", [])),  // characters already played
-  round: store.get("sessionStorage", "who.round", null),       // survives an accidental reload
-  open: false, // is the host's secret screen visible? Never saved, so a reload hides it.
-};
+const TARGETS = [3, 5, 10, 15, 20]; // quick choices for "points to win"
+const freshState = () => ({
+  players: [], host: "", target: 10,
+  lists: new Set(["cartoon", "anime", "irl"]),
+  custom: "",   // raw text of the custom list
+  round: null,
+  open: false,  // is a secret screen visible?
+});
+const S = { lang: "en", ...freshState() };
 
-function persist() {
-  store.set("localStorage", "who.settings", {
-    lang: S.lang, players: S.players, host: S.host, target: S.target, lists: [...S.lists], custom: S.custom,
-  });
-  store.set("sessionStorage", "who.used", [...S.used]);
-  store.set("sessionStorage", "who.round", S.round);
-}
+// Back to zero. Only the language stays, so the group doesn't have to choose it again.
+function resetAll() { Object.assign(S, freshState()); render(); window.scrollTo(0, 0); }
 
 /* ---------- Small helpers ---------- */
 const $ = (id) => document.getElementById(id);
 const t = (k, ...a) => T[S.lang][k].replace(/\{(\d)\}/g, (_, i) => a[i]);
 const tr = (x) => (typeof x === "string" ? x : x[S.lang]); // "Goku" or {fr, en, es}
 const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
-const update = () => { persist(); render(); };
 
 // Builds DOM safely: text is always added as text, never as HTML.
 function el(tag, props = {}, ...kids) {
@@ -114,60 +102,42 @@ function el(tag, props = {}, ...kids) {
 const btn = (label, onclick, cls = "", props = {}) => el("button", { type: "button", class: cls, onclick, ...props }, label);
 
 // A button that needs two taps, so one slip doesn't end the round.
-function confirmBtn(label, action, cls) {
+function confirmBtn(label, action, cls, props) {
   let armed = false;
   const b = btn(label, () => {
     if (armed) return action();
     armed = true; b.textContent = t("sure");
     setTimeout(() => { armed = false; b.textContent = label; }, 2500);
-  }, cls);
+  }, cls, props);
   return b;
 }
 
 /* ---------- Characters ---------- */
-// Every character as {id, name, from}. The id doesn't depend on the language.
+// Every character as {name, from}. "from" (the show or profession) helps the host.
 const BUILTIN = window.CHARACTERS.map((c) => ({
   id: c.id, name: c.name, emoji: c.emoji,
-  chars: c.groups.flatMap((g) => g.names.map((n) => ({ id: c.id + "|" + (n.en || n), name: n, from: g.from }))),
+  chars: c.groups.flatMap((g) => g.names.map((name) => ({ name, from: g.from }))),
 }));
-const BY_ID = new Map(BUILTIN.flatMap((c) => c.chars).map((c) => [c.id, c]));
-
-const customChar = (name) => ({ id: "custom|" + name, name, from: "" });
-const getChar = (id) => BY_ID.get(id) || customChar(id.slice("custom|".length));
 
 function customChars() {
   const seen = new Set();
   return S.custom.split(/[\n,]/).map((s) => s.trim().slice(0, 60))
-    .filter((s) => s && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase())).map(customChar);
+    .filter((s) => s && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase())).map((name) => ({ name, from: "" }));
 }
 const allLists = () => [...BUILTIN, { id: "custom", name: T[S.lang].custom, emoji: "✏️", chars: customChars() }];
+const pool = () => allLists().filter((l) => S.lists.has(l.id) && l.chars.length);
 
-// The selected lists. A custom name that is already in a selected built-in list is dropped (no duplicates).
-function pool() {
-  const lists = allLists().filter((l) => S.lists.has(l.id));
-  const names = new Set(lists.filter((l) => l.id !== "custom").flatMap((l) => l.chars.map((c) => tr(c.name).toLowerCase())));
-  return lists.map((l) => (l.id === "custom" ? { ...l, chars: l.chars.filter((c) => !names.has(c.name.toLowerCase())) } : l));
-}
-
-// Pick a list first, then a character in it: a short custom list gets the same chance as a long one.
-function draw(taken) {
-  const available = (skipUsed) => pool()
-    .map((l) => l.chars.filter((c) => !taken.includes(c.id) && !(skipUsed && S.used.has(c.id))))
-    .filter((chars) => chars.length);
-  let lists = available(true);
-  if (!lists.length) { S.used.clear(); lists = available(false); } // everything was played: start over
-  if (!lists.length) return null;
-  const c = rand(rand(lists));
-  S.used.add(c.id);
-  return c.id;
+// Typed text -> character. If we know the name (in any language), the host also sees where it's from.
+function findChar(text) {
+  const k = text.toLowerCase();
+  return BUILTIN.flatMap((l) => l.chars).find((c) => [c.name].flatMap((n) => (typeof n === "string" ? n : Object.values(n)))
+    .some((n) => n.toLowerCase() === k)) || { name: text, from: "" };
 }
 
 /* ---------- Setup ---------- */
 function setupError() {
   if (S.players.length < 3) return t("errPlayers");
-  if (!(S.target >= 1 && S.target <= 999)) return t("errTarget");
-  const need = S.players.length - 1;
-  return pool().reduce((n, l) => n + l.chars.length, 0) < need ? t("errPool", need) : "";
+  return S.target >= 1 && S.target <= 999 ? "" : t("errTarget");
 }
 
 function renderSetup() {
@@ -175,15 +145,23 @@ function renderSetup() {
 
   const err = el("p", { class: "err", role: "status" });
   const start = btn(t("start"), () => startRound(S.host), "primary big");
+  const targetBtns = TARGETS.map((n) => btn(String(n), () => { S.target = n; render(); }));
   // Called while typing: rebuilding the whole screen would close the phone's keyboard.
-  const check = () => { err.textContent = setupError(); start.disabled = !!err.textContent; };
+  const check = () => {
+    err.textContent = setupError();
+    start.disabled = !!err.textContent;
+    targetBtns.forEach((b, i) => {
+      b.classList.toggle("primary", TARGETS[i] === S.target);
+      b.setAttribute("aria-pressed", String(TARGETS[i] === S.target));
+    });
+  };
 
-  const input = el("input", { type: "text", id: "playerName", maxlength: "20", placeholder: t("playerPh"), "aria-label": t("playerPh"), enterkeyhint: "done" });
+  const input = el("input", { type: "text", id: "playerName", maxlength: "20", autocomplete: "off", placeholder: t("playerPh"), "aria-label": t("playerPh"), enterkeyhint: "done" });
   const addPlayer = () => {
     const name = input.value.trim();
     if (!name || S.players.length >= 20 || S.players.some((p) => p.toLowerCase() === name.toLowerCase())) return input.select();
     S.players.push(name);
-    update();
+    render();
     $("playerName").focus();
   };
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") addPlayer(); });
@@ -195,7 +173,7 @@ function renderSetup() {
   const listBtn = (l) => btn(
     [el("span", { class: "box", "aria-hidden": "true" }, S.lists.has(l.id) ? "✓" : ""), el("span", { class: "grow" }, l.emoji + " " + tr(l.name)),
       l.id === "custom" ? customCount : el("span", { class: "muted" }, String(l.chars.length))],
-    () => { if (!S.lists.delete(l.id)) S.lists.add(l.id); update(); },
+    () => { if (!S.lists.delete(l.id)) S.lists.add(l.id); render(); },
     "cat" + (S.lists.has(l.id) ? " on" : ""), { "aria-pressed": String(S.lists.has(l.id)) });
 
   $("app").replaceChildren(
@@ -203,24 +181,25 @@ function renderSetup() {
       el("h2", {}, t("players") + " (" + S.players.length + ")"),
       el("div", { class: "row" }, el("div", { class: "grow" }, input), btn(t("add"), addPlayer)),
       el("div", { class: "chips" }, S.players.map((p, i) => el("span", { class: "chip" }, p,
-        btn("×", () => { S.players.splice(i, 1); update(); }, "", { "aria-label": t("remove", p) }))))),
-
-    el("div", { class: "card" },
+        btn("×", () => { S.players.splice(i, 1); render(); }, "", { "aria-label": t("remove", p) })))),
       S.players.length ? [
         el("label", { for: "host" }, t("host")),
-        el("select", { id: "host", onchange: (e) => { S.host = e.target.value; persist(); } },
-          S.players.map((p) => el("option", { value: p, selected: p === S.host }, p)))] : null,
-      el("label", { for: "target" }, t("target")),
-      el("input", { type: "number", id: "target", min: "1", max: "999", inputmode: "numeric", value: S.target,
-        oninput: (e) => { S.target = Math.floor(+e.target.value); persist(); check(); } })),
+        el("select", { id: "host", onchange: (e) => { S.host = e.target.value; } },
+          S.players.map((p) => el("option", { value: p, selected: p === S.host }, p)))] : null),
+
+    el("div", { class: "card" },
+      el("h2", {}, t("target")),
+      el("div", { class: "row targets" }, targetBtns),
+      el("label", { for: "target" }, t("other")),
+      el("input", { type: "number", id: "target", min: "1", max: "999", inputmode: "numeric", value: S.target || "",
+        oninput: (e) => { S.target = Math.floor(+e.target.value); check(); } })),
 
     el("div", { class: "card" },
       el("h2", {}, t("lists")),
       allLists().map(listBtn),
       S.lists.has("custom") ? [
         el("label", { for: "custom" }, t("customLabel")),
-        el("textarea", { id: "custom", value: S.custom, oninput: (e) => { S.custom = e.target.value; persist(); showCount(); check(); } }),
-        el("p", { class: "muted" }, t("customHelp"))] : null),
+        el("textarea", { id: "custom", value: S.custom, oninput: (e) => { S.custom = e.target.value; showCount(); } })] : null),
 
     err, start,
   );
@@ -230,76 +209,83 @@ function renderSetup() {
 /* ---------- Round ---------- */
 function startRound(host) {
   S.host = host;
-  if (setupError()) { S.round = null; return update(); }
-  const seats = [];
-  for (const name of S.players) {
-    if (name !== host) seats.push({ name, points: 0, char: draw(seats.map((s) => s.char)) });
-  }
-  S.round = { phase: "assign", host, target: S.target, seats, winner: null };
   S.open = false;
-  update();
+  S.round = {
+    phase: "pick", host, target: S.target, winner: null,
+    turn: 0, draft: "", // whose turn it is to choose, and what they typed so far
+    seats: S.players.filter((p) => p !== host).map((name) => ({ name, points: 0, char: null })),
+  };
+  render();
+  window.scrollTo(0, 0);
 }
+const stopRound = () => { S.round = null; S.open = false; render(); };
 
-// Shown before every secret screen, so the host can take the device first.
-function renderGate() {
-  const r = S.round;
-  $("app").replaceChildren(el("div", { class: "card gate" },
-    el("div", {}, t("passTo")),
-    el("div", { class: "who" }, r.host),
-    el("p", { class: "note" }, t("lookAway")),
-    btn(t("open", r.host), () => { S.open = true; render(); }, "primary big")));
-}
-
-const charBox = (id) => {
-  const c = getChar(id);
-  return el("div", { class: "char" }, tr(c.name), c.from ? el("small", {}, tr(c.from)) : null);
-};
-
-function renderAssign() {
-  const r = S.round;
+// Shown before every secret screen, so the right person can take the device first.
+function renderGate(name) {
   $("app").replaceChildren(
-    el("h2", {}, t("assignTitle")),
-    el("p", { class: "muted" }, t("assignHelp")),
-    el("div", {}, r.seats.map((seat) => {
-      const taken = r.seats.map((s) => s.char);
-      const others = taken.filter((id) => id !== seat.char);
-      return el("div", { class: "card" },
-        el("b", {}, seat.name), charBox(seat.char),
-        el("div", { class: "row" },
-          btn(t("reroll"), () => { seat.char = draw(taken) || seat.char; update(); }),
-          el("select", { class: "grow", "aria-label": t("pick", seat.name), onchange: (e) => { seat.char = e.target.value; S.used.add(seat.char); update(); } },
-            pool().map((l) => el("optgroup", { label: tr(l.name) },
-              l.chars.filter((c) => !others.includes(c.id))
-                .map((c) => el("option", { value: c.id, selected: c.id === seat.char }, tr(c.name))))))));
-    })),
-    btn(t("begin"), () => { r.phase = "play"; update(); window.scrollTo(0, 0); }, "primary big"),
-    el("div", { class: "row spaced" },
-      btn(t("hide"), () => { S.open = false; render(); }, "grow"),
-      confirmBtn(t("quit"), () => { S.round = null; update(); }, "ghost")),
-  );
+    el("div", { class: "card gate" },
+      el("div", {}, t("passTo")),
+      el("div", { class: "who" }, name),
+      el("p", { class: "note" }, t("lookAway")),
+      btn(t("open", name), () => { S.open = true; render(); }, "primary big")),
+    confirmBtn(t("quit"), stopRound, "ghost"));
+}
+
+function renderPick() {
+  const r = S.round, seat = r.seats[r.turn];
+  const done = btn(t("pickDone"), () => {
+    seat.char = findChar(r.draft.trim());
+    r.draft = ""; S.open = false;
+    if (++r.turn === r.seats.length) r.phase = "play";
+    render();
+    window.scrollTo(0, 0);
+  }, "primary big");
+  // autocomplete off: otherwise the browser could suggest what the previous player typed.
+  const input = el("input", { type: "text", id: "pick", maxlength: "60", autocomplete: "off", placeholder: t("pickPh"), value: r.draft,
+    oninput: (e) => setDraft(e.target.value) });
+  const setDraft = (text) => { r.draft = text; done.disabled = !text.trim(); if (input.value !== text) input.value = text; };
+  const lists = pool();
+  const select = el("select", { id: "pickList", onchange: (e) => { if (e.target.value) setDraft(e.target.value); } },
+    el("option", { value: "" }, t("pickNone")),
+    lists.map((l) => el("optgroup", { label: tr(l.name) }, l.chars.map((c) => el("option", { value: tr(c.name) }, tr(c.name))))));
+
+  $("app").replaceChildren(
+    el("div", { class: "card" },
+      el("h2", {}, t("pickTitle", seat.name)),
+      el("p", { class: "muted" }, t("pickHelp")),
+      el("label", { for: "pick" }, t("pickLabel")), input,
+      lists.length ? [
+        el("label", { for: "pickList" }, t("pickList")),
+        el("div", { class: "row" }, el("div", { class: "grow" }, select),
+          // A list first, then a character: a short custom list gets the same chance as a long one.
+          btn(t("random"), () => { setDraft(tr(rand(rand(lists).chars).name)); select.value = input.value; }))] : null),
+    done);
+  setDraft(r.draft);
 }
 
 function win(seat, how) {
   S.round.winner = { name: seat.name, how };
   S.round.phase = "result";
-  update();
+  render();
   window.scrollTo(0, 0);
 }
 
 function renderPlay() {
   const r = S.round;
-  const addPoint = (seat) => { seat.points++; if (seat.points >= r.target) win(seat, "points"); else update(); };
+  const addPoint = (seat) => { seat.points++; if (seat.points >= r.target) win(seat, "points"); else render(); };
   $("app").replaceChildren(
     el("p", { class: "muted" }, t("playHelp", r.target)),
     el("div", {}, r.seats.map((seat) => el("div", { class: "card" },
-      el("div", { class: "row" }, el("b", { class: "grow" }, seat.name), confirmBtn(t("guessed"), () => win(seat, "guess"), "ok")),
-      charBox(seat.char),
+      el("div", { class: "name" }, seat.name),
+      el("div", { class: "muted" }, t("secret")),
+      el("div", { class: "char" }, tr(seat.char.name), seat.char.from ? el("small", {}, tr(seat.char.from)) : null),
       el("div", { class: "row" },
-        btn("−", () => { seat.points--; update(); }, "pt", { "aria-label": t("minus", seat.name), disabled: seat.points === 0 }),
+        btn("−", () => { seat.points--; render(); }, "pt", { "aria-label": t("minus", seat.name), disabled: seat.points === 0 }),
         el("div", { class: "score grow" }, seat.points + " / " + r.target),
-        btn("+1", () => addPoint(seat), "pt primary", { "aria-label": t("plus", seat.name) }))))),
+        btn("+1", () => addPoint(seat), "pt primary", { "aria-label": t("plus", seat.name) })),
+      confirmBtn(t("guessed", seat.name), () => win(seat, "guess"), "ok wide")))),
     btn(t("hide"), () => { S.open = false; render(); }, "big"),
-    el("div", { class: "row spaced" }, confirmBtn(t("quit"), () => { S.round = null; update(); }, "ghost")),
+    el("div", { class: "spaced" }, confirmBtn(t("quit"), stopRound, "ghost")),
   );
 }
 
@@ -309,7 +295,7 @@ function renderResult() {
   const undo = () => {
     if (w.how === "points") r.seats.find((s) => s.name === w.name).points--;
     r.winner = null; r.phase = "play"; S.open = false;
-    update();
+    render();
   };
   $("app").replaceChildren(
     el("div", { class: "card center" },
@@ -319,11 +305,11 @@ function renderResult() {
     el("div", { class: "card" },
       el("h2", {}, t("everyone")),
       el("table", {}, el("tbody", {}, [...r.seats].sort((a, b) => b.points - a.points).map((s) =>
-        el("tr", {}, el("td", {}, s.name), el("td", {}, tr(getChar(s.char).name)), el("td", {}, String(s.points))))))),
+        el("tr", {}, el("td", {}, s.name), el("td", {}, tr(s.char.name)), el("td", {}, String(s.points))))))),
     el("div", { class: "stack" },
       btn(t("next", nextHost), () => startRound(nextHost), "primary big"),
       btn(t("again"), () => startRound(r.host), "big"),
-      btn(t("settings"), () => { S.round = null; update(); }, "big"),
+      btn(t("settings"), stopRound, "big"),
       btn(t("undo"), undo, "ghost")),
   );
 }
@@ -335,13 +321,23 @@ function render() {
   $("title").textContent = t("title");
   $("lang").value = S.lang;
   $("lang").setAttribute("aria-label", t("language"));
+  $("reset").replaceChildren(confirmBtn(t("reset"), resetAll, "", { title: t("resetHelp") }));
   const r = S.round;
   if (!r) renderSetup();
   else if (r.phase === "result") renderResult();
-  else if (!S.open) renderGate();
-  else if (r.phase === "assign") renderAssign();
+  else if (!S.open) renderGate(r.phase === "pick" ? r.seats[r.turn].name : r.host);
+  else if (r.phase === "pick") renderPick();
   else renderPlay();
 }
 
-$("lang").addEventListener("change", (e) => { S.lang = e.target.value; update(); });
+/* ---------- Boot ---------- */
+// Delete what older versions of the game saved on this device.
+try {
+  localStorage.removeItem("who.settings");
+  sessionStorage.removeItem("who.used");
+  sessionStorage.removeItem("who.round");
+} catch { /* storage blocked: nothing to delete */ }
+// The Back button can bring back a frozen copy of the page, old game included: reload instead.
+window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+$("lang").addEventListener("change", (e) => { S.lang = e.target.value; render(); });
 render();

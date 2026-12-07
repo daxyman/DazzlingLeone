@@ -14,7 +14,8 @@
 const KEY = "categories";
 const MAX_CATEGORIES = 200;
 const MAX_WORDS = 500;
-const MAX_LEN = 40;
+const MAX_LEN = 40;      // category name
+const MAX_WORD_LEN = 80; // "word" or "word = hint"
 
 export const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -65,7 +66,7 @@ function clean(body) {
   const out = [];
   for (const w of words) {
     if (typeof w !== "string") continue;
-    const t = w.trim().slice(0, MAX_LEN);
+    const t = w.trim().slice(0, MAX_WORD_LEN);
     const k = t.toLowerCase();
     if (!t || seen.has(k)) continue;
     seen.add(k);

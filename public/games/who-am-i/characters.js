@@ -8,7 +8,6 @@
 //   L("Bob l'éponge", "SpongeBob", "Bob Esponja")   different names: French, English, Spanish
 //
 // To add a character: add its name to a group, or copy a whole { from, names } block.
-// The English name must be unique inside its category (it is used as the character's id).
 "use strict";
 const L = (fr, en, es) => ({ fr, en, es });
 

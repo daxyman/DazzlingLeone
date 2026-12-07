@@ -44,13 +44,21 @@ Commit. Cloudflare redeploys in about a minute.
 |---|---|---|---|
 | Built-in | `public/games/impostor/words.js` | everyone | until you edit the file |
 | Permanent | Cloudflare KV (`impostor-categories`) | every device | until deleted |
-| Temporary | the browser tab (`sessionStorage`) | this phone only | until the tab closes |
+| Temporary | the page's memory | this phone only | until you leave the page or press Reset |
 
 Creating, editing or deleting a permanent category requires the **edit code**, a Worker secret called `EDIT_CODE`. Anyone can play, but only people with the code can change the shared list.
 
+Custom words can have a hint: `football = popular game`. Without one, the impostor's hint is the category name.
+
+In `words.js`, words are grouped by hint. In **In the dark** mode the impostor gets another word from the same group, so every group needs at least 2 similar words.
+
+## Nothing is remembered
+
+The games save nothing on the device. Leaving or reloading the page starts from zero, and so does the **Reset** button at the top (it only keeps the language). Permanent categories are on the server, so they stay.
+
 ## Languages (FR / EN / ES)
 
-Both games have a language menu. Interface text is in `T` at the top of each `app.js`. Impostor words are `["français", "English", "español"]` in `words.js`. In `characters.js`, a name is `"Goku"` if it never changes, or `L("français", "English", "español")`. Custom categories and characters are never translated.
+The home page is in English, except the course tiles. Both games start in English and have a language menu. Interface text is in `T` at the top of each `app.js`. Impostor words are `["français", "English", "español"]` in `words.js`. In `characters.js`, a name is `"Goku"` if it never changes, or `L("français", "English", "español")`. Custom categories and characters are never translated.
 
 ## Test locally (optional)
 

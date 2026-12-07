@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121a24">
 <title>Who Am I? · dazzlingLeone</title>
-<meta name="description" content="Party game: the host gives everyone a secret character. Ask questions, earn points, guess who you are.">
+<meta name="description" content="Party game: choose a secret character, ask questions, earn points and guess who your opponent is.">
 <meta property="og:title" content="Who Am I?">
-<meta property="og:description" content="Ask questions, earn points, guess your secret character.">
+<meta property="og:description" content="Choose a secret character, ask questions, guess your opponent's.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤔</text></svg>">
 <style>
@@ -16,18 +16,22 @@
     --text: #eef3f8; --muted: #a3b2c4; --accent: #ffc145; --on-accent: #241a00; --ok: #4fc3a1; --err: #ff8d8d;
   }
   * { box-sizing: border-box; }
+  html, body { overscroll-behavior-y: none; } /* no pull-to-refresh: a reload erases the game */
   body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text); -webkit-tap-highlight-color: transparent;
     font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
   header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  header a { color: inherit; text-decoration: none; font-size: 1.5rem; padding: 6px 10px 6px 0; }
+  header a { color: inherit; text-decoration: none; font-size: 1.5rem; padding: 6px 4px 6px 0; }
   header select { width: auto; }
-  h1 { flex: 1; font-size: 1.5rem; margin: 0; color: var(--accent); }
+  h1 { flex: 1; white-space: nowrap; font-size: 1.2rem; margin: 0; color: var(--accent); }
   h2 { font-size: 1.05rem; margin: 0 0 10px; }
   label { display: block; margin: 12px 0 6px; font-weight: 600; }
   label:first-child { margin-top: 0; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
   .row { display: flex; gap: 8px; align-items: center; }
+  .targets button { flex: 1; padding: 10px 4px; }
+  .wide { width: 100%; margin-top: 10px; }
+  .name { font-size: 1.15rem; font-weight: 700; }
   .spaced { margin-top: 12px; }
   .stack { display: grid; gap: 10px; }
   .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -70,11 +74,12 @@
   <header>
     <a href="/#games" aria-label="dazzlingLeone">←</a>
     <h1 id="title">Who Am I?</h1>
-    <select id="lang">
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="es">Español</option>
+    <select id="lang" autocomplete="off">
+      <option value="en">EN</option>
+      <option value="fr">FR</option>
+      <option value="es">ES</option>
     </select>
+    <span id="reset"></span>
   </header>
   <div id="app"></div>
 </main>

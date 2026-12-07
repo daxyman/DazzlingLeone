@@ -34,8 +34,8 @@ window.SITE = {
       color: "#d9f2e6",
     },
     {
-      title: "420-xxx · Prochain cours",
-      blurb: "Bientôt.",
+      title: "420-xxx · Next course",
+      blurb: "Coming soon.",
       emoji: "📚",
       color: "#ececec",
       soon: true,
@@ -44,8 +44,8 @@ window.SITE = {
 
   games: [
     {
-      title: "Imposteur",
-      blurb: "Un joueur ne connaît pas le mot secret. Démasquez-le.",
+      title: "Impostor",
+      blurb: "One player doesn't know the secret word. Find them.",
       href: "/games/impostor/",
       emoji: "🕵️",
       color: "#fde0e3",
@@ -53,7 +53,7 @@ window.SITE = {
     },
     {
       title: "Who Am I?",
-      blurb: "Ask questions, earn points, guess your secret character. FR / EN / ES.",
+      blurb: "Choose a secret character, ask questions, guess your opponent's.",
       href: "/games/who-am-i/",
       emoji: "🤔",
       color: "#fff0c9",

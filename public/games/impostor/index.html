@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14121c">
-<title>Imposteur · dazzlingleone</title>
+<title>Impostor · dazzlingLeone</title>
 <style>
   :root {
     --bg: #14121c; --panel: #1f1c2b; --panel2: #2a2639; --line: #3a3550;
@@ -12,7 +12,7 @@
     --r: 14px;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text);
+  html, body { margin: 0; overscroll-behavior-y: none; /* no pull-to-refresh: a reload erases the game */ background: var(--bg); color: var(--text);
     font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   body { min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
   main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
@@ -83,12 +83,13 @@
 <body>
 <main>
   <header>
-    <h1><a href="/#games" style="color:inherit;text-decoration:none" title="dazzlingLeone">←</a> <b id="title1">IMPOS</b><span id="title2">TEUR</span></h1>
-    <select id="lang" style="width:auto">
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="es">Español</option>
+    <h1><a href="/#games" style="color:inherit;text-decoration:none" title="dazzlingLeone">←</a> <b id="title1">IMPOS</b><span id="title2">TOR</span></h1>
+    <select id="lang" style="width:auto;margin-left:auto" autocomplete="off">
+      <option value="en">EN</option>
+      <option value="fr">FR</option>
+      <option value="es">ES</option>
     </select>
+    <span id="reset"></span>
   </header>
 
   <!-- Setup and category screens share the tabs -->

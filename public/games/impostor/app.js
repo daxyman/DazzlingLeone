@@ -10,25 +10,25 @@ const T = {
     tabGame: "Partie", tabCats: "Catégories", tabScores: "Pointage",
     players: "Joueurs", addPlayer: "Ajouter", playerPh: "Nom du joueur", minPlayers: "Minimum 3 joueurs.",
     impostors: "Imposteurs", categories: "Catégories", nSelected: "{0} sélectionnée(s)", choose: "Choisir",
-    options: "Options", showCatAll: "Tout le monde voit la catégorie", impHint: "L'imposteur voit la catégorie (indice)",
+    options: "Options", showCatAll: "Tout le monde voit la catégorie", impHint: "L'imposteur reçoit un indice vague",
     timer: "Minuterie de discussion", off: "Aucune", start: "Commencer",
     errPlayers: "Ajoute au moins 3 joueurs.", errCats: "Choisis au moins une catégorie avec des mots.",
     passTo: "Passe le téléphone à", seeRole: "Je suis {0} — voir mon rôle", hideNext: "Cacher et passer",
     hideStart: "Cacher et commencer", youAreImp: "Tu es l'IMPOSTEUR", noHint: "Aucun indice. Bonne chance!",
     category: "Catégorie : {0}", nImps: "Il y a {0} imposteurs dans la partie.", secretWord: "Le mot secret",
     starts: "{0} commence", rules: "Chacun dit un mot lié au mot secret, à tour de rôle, pendant 2 à 4 tours. Ensuite, discutez et pointez l'imposteur au compte de trois.",
-    reveal: "Révéler l'imposteur", cancelRound: "Annuler la manche", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", go: "Démarrer", timeUp: "Temps écoulé!",
+    reveal: "Révéler l'imposteur", cancelRound: "Arrêter et changer les paramètres", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", go: "Démarrer", timeUp: "Temps écoulé!",
     impWas: "L'imposteur était", impsWere: "Les imposteurs étaient", theWord: "Le mot était",
     whatHappened: "Qu'est-ce qui s'est passé?", caught: "Le groupe l'a trouvé (+1 chaque innocent)",
     escaped: "L'imposteur s'en est sorti (+2)", guessed: "L'imposteur a deviné le mot (+3)", pointsGiven: "Points ajoutés.",
     newRound: "Nouvelle manche", backSetup: "Retour aux paramètres",
     newCat: "Nouvelle catégorie", editCat: "Modifier la catégorie", catName: "Nom", catNamePh: "Ex. : Films de Noël",
-    catWords: "Mots (un par ligne ou séparés par des virgules)", nWords: "{0} mot(s)",
+    catWords: "Mots, un par ligne. Indice facultatif : football = jeu populaire", nWords: "{0} mot(s)",
     permanent: "Permanente", temporary: "Temporaire",
     permHelp: "Permanente : enregistrée sur le serveur, visible sur tous les appareils.",
-    tempHelp: "Temporaire : seulement sur cet appareil, effacée quand l'onglet est fermé.",
+    tempHelp: "Temporaire : seulement sur cet appareil, effacée quand tu quittes la page ou effaces tout.",
     editCode: "Code d'édition", editCodePh: "Code pour modifier les catégories permanentes",
-    codeSaved: "Code d'édition enregistré sur cet appareil.", forget: "Oublier",
+    codeSaved: "Code d'édition gardé jusqu'à ce que tu quittes la page.", forget: "Oublier",
     save: "Enregistrer", cancel: "Annuler", edit: "Modifier", del: "Supprimer", sure: "Sûr?",
     makePerm: "→ permanente", all: "Tout", none: "Aucune",
     grpPerm: "Permanentes", grpTemp: "Temporaires (cet onglet)", grpBuiltin: "Intégrées",
@@ -41,31 +41,43 @@ const T = {
     e_too_many_categories: "Trop de catégories (max. 200).", e_network: "Erreur réseau. Réessaie.",
     e_kv_not_bound: "Le stockage KV n'est pas relié au Worker.", e_code_required: "Entre le code d'édition.",
     e_generic: "Erreur : {0}",
+    resetAll: "↺ Effacer",
+    resetHelp: "Tout effacer et recommencer à zéro",
+    mode: "Mode",
+    classic: "Classique",
+    dark: "Dans le noir",
+    classicHelp: "L'imposteur sait qui il est et ne reçoit pas le mot.",
+    darkHelp: "Personne ne sait qui est l'imposteur, même pas lui : il reçoit un mot différent mais semblable.",
+    hint: "Indice : {0}",
+    seeWord: "Je suis {0} — voir mon mot",
+    yourWord: "Ton mot",
+    impWord: "Le mot de l'imposteur",
+    darkRules: "Quelqu'un a un mot différent, et c'est peut-être toi! Chacun dit un mot lié au sien, à tour de rôle, pendant 2 à 4 tours. Ensuite, discutez et votez au compte de trois.",
   },
   en: {
     title: "IMPOSTOR", language: "Language",
     tabGame: "Game", tabCats: "Categories", tabScores: "Scores",
     players: "Players", addPlayer: "Add", playerPh: "Player name", minPlayers: "At least 3 players.",
     impostors: "Impostors", categories: "Categories", nSelected: "{0} selected", choose: "Choose",
-    options: "Options", showCatAll: "Everyone sees the category", impHint: "Impostor sees the category (hint)",
+    options: "Options", showCatAll: "Everyone sees the category", impHint: "Impostor gets a vague hint",
     timer: "Discussion timer", off: "Off", start: "Start",
     errPlayers: "Add at least 3 players.", errCats: "Pick at least one category that has words.",
     passTo: "Pass the phone to", seeRole: "I'm {0} — show my role", hideNext: "Hide and pass",
     hideStart: "Hide and start", youAreImp: "You are the IMPOSTOR", noHint: "No hint. Good luck!",
     category: "Category: {0}", nImps: "There are {0} impostors this round.", secretWord: "The secret word",
     starts: "{0} goes first", rules: "Take turns saying one word related to the secret word, for 2 to 4 rounds. Then discuss and point at the impostor on a count of three.",
-    reveal: "Reveal the impostor", cancelRound: "Cancel round", pause: "Pause", resume: "Resume", reset: "Reset", go: "Start", timeUp: "Time's up!",
+    reveal: "Reveal the impostor", cancelRound: "Stop and change settings", pause: "Pause", resume: "Resume", reset: "Reset", go: "Start", timeUp: "Time's up!",
     impWas: "The impostor was", impsWere: "The impostors were", theWord: "The word was",
     whatHappened: "What happened?", caught: "Group caught them (+1 each innocent)",
     escaped: "Impostor got away (+2)", guessed: "Impostor guessed the word (+3)", pointsGiven: "Points added.",
     newRound: "New round", backSetup: "Back to settings",
     newCat: "New category", editCat: "Edit category", catName: "Name", catNamePh: "e.g. Christmas movies",
-    catWords: "Words (one per line or comma-separated)", nWords: "{0} word(s)",
+    catWords: "Words, one per line. Optional hint: football = popular game", nWords: "{0} word(s)",
     permanent: "Permanent", temporary: "Temporary",
     permHelp: "Permanent: saved on the server, visible on every device.",
-    tempHelp: "Temporary: this device only, erased when the tab closes.",
+    tempHelp: "Temporary: this device only, erased when you leave the page or reset.",
     editCode: "Edit code", editCodePh: "Code to change permanent categories",
-    codeSaved: "Edit code saved on this device.", forget: "Forget",
+    codeSaved: "Edit code kept until you leave the page.", forget: "Forget",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", sure: "Sure?",
     makePerm: "→ permanent", all: "All", none: "None",
     grpPerm: "Permanent", grpTemp: "Temporary (this tab)", grpBuiltin: "Built-in",
@@ -78,31 +90,43 @@ const T = {
     e_too_many_categories: "Too many categories (max 200).", e_network: "Network error. Try again.",
     e_kv_not_bound: "KV storage isn't bound to the Worker.", e_code_required: "Enter the edit code.",
     e_generic: "Error: {0}",
+    resetAll: "↺ Reset",
+    resetHelp: "Erase everything and start from zero",
+    mode: "Mode",
+    classic: "Classic",
+    dark: "In the dark",
+    classicHelp: "The impostor knows who they are and doesn't get the word.",
+    darkHelp: "Nobody knows who the impostor is, not even the impostor: they get a different but similar word.",
+    hint: "Hint: {0}",
+    seeWord: "I'm {0} — show my word",
+    yourWord: "Your word",
+    impWord: "The impostor's word",
+    darkRules: "Someone has a different word, and it might be you! Take turns saying one word related to yours, for 2 to 4 rounds. Then discuss and vote on a count of three.",
   },
   es: {
     title: "IMPOSTOR", language: "Idioma",
     tabGame: "Partida", tabCats: "Categorías", tabScores: "Puntos",
     players: "Jugadores", addPlayer: "Agregar", playerPh: "Nombre del jugador", minPlayers: "Mínimo 3 jugadores.",
     impostors: "Impostores", categories: "Categorías", nSelected: "{0} seleccionada(s)", choose: "Elegir",
-    options: "Opciones", showCatAll: "Todos ven la categoría", impHint: "El impostor ve la categoría (pista)",
+    options: "Opciones", showCatAll: "Todos ven la categoría", impHint: "El impostor recibe una pista vaga",
     timer: "Temporizador de discusión", off: "No", start: "Empezar",
     errPlayers: "Agrega al menos 3 jugadores.", errCats: "Elige al menos una categoría con palabras.",
     passTo: "Pásale el teléfono a", seeRole: "Soy {0} — ver mi rol", hideNext: "Ocultar y pasar",
     hideStart: "Ocultar y empezar", youAreImp: "Eres el IMPOSTOR", noHint: "Sin pistas. ¡Buena suerte!",
     category: "Categoría: {0}", nImps: "Hay {0} impostores en esta ronda.", secretWord: "La palabra secreta",
     starts: "Empieza {0}", rules: "Por turnos, cada uno dice una palabra relacionada con la palabra secreta, de 2 a 4 vueltas. Luego discutan y señalen al impostor a la cuenta de tres.",
-    reveal: "Revelar al impostor", cancelRound: "Cancelar la ronda", pause: "Pausa", resume: "Continuar", reset: "Reiniciar", go: "Iniciar", timeUp: "¡Se acabó el tiempo!",
+    reveal: "Revelar al impostor", cancelRound: "Parar y cambiar la configuración", pause: "Pausa", resume: "Continuar", reset: "Reiniciar", go: "Iniciar", timeUp: "¡Se acabó el tiempo!",
     impWas: "El impostor era", impsWere: "Los impostores eran", theWord: "La palabra era",
     whatHappened: "¿Qué pasó?", caught: "El grupo lo descubrió (+1 a cada inocente)",
     escaped: "El impostor se escapó (+2)", guessed: "El impostor adivinó la palabra (+3)", pointsGiven: "Puntos agregados.",
     newRound: "Nueva ronda", backSetup: "Volver a la configuración",
     newCat: "Nueva categoría", editCat: "Editar la categoría", catName: "Nombre", catNamePh: "Ej.: Películas de Navidad",
-    catWords: "Palabras (una por línea o separadas por comas)", nWords: "{0} palabra(s)",
+    catWords: "Palabras, una por línea. Pista opcional: fútbol = juego popular", nWords: "{0} palabra(s)",
     permanent: "Permanente", temporary: "Temporal",
     permHelp: "Permanente: guardada en el servidor, visible en todos los dispositivos.",
-    tempHelp: "Temporal: solo en este dispositivo, se borra al cerrar la pestaña.",
+    tempHelp: "Temporal: solo en este dispositivo, se borra al salir de la página o al borrar todo.",
     editCode: "Código de edición", editCodePh: "Código para cambiar las categorías permanentes",
-    codeSaved: "Código de edición guardado en este dispositivo.", forget: "Olvidar",
+    codeSaved: "Código de edición guardado hasta que salgas de la página.", forget: "Olvidar",
     save: "Guardar", cancel: "Cancelar", edit: "Editar", del: "Eliminar", sure: "¿Seguro?",
     makePerm: "→ permanente", all: "Todas", none: "Ninguna",
     grpPerm: "Permanentes", grpTemp: "Temporales (esta pestaña)", grpBuiltin: "Incluidas",
@@ -115,48 +139,44 @@ const T = {
     e_too_many_categories: "Demasiadas categorías (máx. 200).", e_network: "Error de red. Inténtalo de nuevo.",
     e_kv_not_bound: "El almacenamiento KV no está conectado al Worker.", e_code_required: "Escribe el código de edición.",
     e_generic: "Error: {0}",
+    resetAll: "↺ Borrar",
+    resetHelp: "Borrar todo y empezar de cero",
+    mode: "Modo",
+    classic: "Clásico",
+    dark: "A oscuras",
+    classicHelp: "El impostor sabe quién es y no recibe la palabra.",
+    darkHelp: "Nadie sabe quién es el impostor, ni siquiera él: recibe una palabra diferente pero parecida.",
+    hint: "Pista: {0}",
+    seeWord: "Soy {0} — ver mi palabra",
+    yourWord: "Tu palabra",
+    impWord: "La palabra del impostor",
+    darkRules: "Alguien tiene una palabra diferente, ¡y podrías ser tú! Por turnos, cada uno dice una palabra relacionada con la suya, de 2 a 4 vueltas. Luego discutan y voten a la cuenta de tres.",
   },
-};
-
-/* ---------- Storage helpers (never crash if storage is blocked) ---------- */
-const store = {
-  get(area, key, fallback) {
-    try { const v = window[area].getItem(key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
-  },
-  set(area, key, value) {
-    try { window[area].setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
-  },
-  del(area, key) { try { window[area].removeItem(key); } catch { /* ignore */ } },
 };
 
 /* ---------- State ---------- */
-const saved = store.get("localStorage", "imp.settings", {});
-const browserLang = (navigator.language || "").slice(0, 2);
-const S = {
-  // Last choice, else the browser's language, else French.
-  lang: [saved.lang, browserLang].find((l) => LANGS.includes(l)) || "fr",
-  players: Array.isArray(saved.players) ? saved.players : [],
-  impostors: saved.impostors || 1,
-  showCatAll: saved.showCatAll ?? true,
-  impHint: saved.impHint ?? false,
-  timerMin: saved.timerMin ?? 0,
-  selected: new Set(saved.selected || window.BUILTIN.map((c) => c.id)),
-  code: store.get("localStorage", "imp.code", ""),
-  scores: store.get("localStorage", "imp.scores", {}),
-  temp: store.get("sessionStorage", "imp.temp", []),       // temporary categories
-  used: new Set(store.get("sessionStorage", "imp.used", [])), // words already played this session
-  perm: [], permStatus: "loading",                          // permanent categories (server)
-  tab: "setup", round: null, editing: null, timer: null,
-};
+// Nothing is saved on the device: leaving or reloading the page starts from zero.
+// (Permanent categories are on the server, so they always come back.)
+const freshState = () => ({
+  players: [], impostors: 1,
+  mode: "classic",          // "classic" or "dark" (the impostor doesn't know they are the impostor)
+  showCatAll: true, impHint: true, timerMin: 0,
+  selected: new Set(window.BUILTIN.map((c) => c.id)),
+  code: "",                 // edit code for permanent categories
+  scores: {},
+  temp: [],                 // temporary categories
+  used: new Set(),          // words already played
+  tab: "setup", round: null, editing: null,
+});
+const S = { lang: "en", perm: [], permStatus: "loading", timer: null, ...freshState() };
 
-function persist() {
-  store.set("localStorage", "imp.settings", {
-    lang: S.lang, players: S.players, impostors: S.impostors, showCatAll: S.showCatAll,
-    impHint: S.impHint, timerMin: S.timerMin, selected: [...S.selected],
-  });
-  store.set("localStorage", "imp.scores", S.scores);
-  store.set("sessionStorage", "imp.temp", S.temp);
-  store.set("sessionStorage", "imp.used", [...S.used]);
+// Back to zero. Only the language stays, so the group doesn't have to choose it again.
+function resetAll() {
+  stopTimer();
+  Object.assign(S, freshState());
+  S.perm.forEach((c) => S.selected.add("p:" + c.id));
+  render();
+  window.scrollTo(0, 0);
 }
 
 /* ---------- Small helpers ---------- */
@@ -182,15 +202,15 @@ function el(tag, props = {}, ...kids) {
 function parseWords(text) {
   const seen = new Set(), out = [];
   for (const w of String(text).split(/[\n,]/)) {
-    const s = w.trim().slice(0, 40), k = s.toLowerCase();
-    if (s && !seen.has(k)) { seen.add(k); out.push(s); }
+    const s = w.trim().slice(0, 80), k = toEntry(s).id; // same limit as MAX_WORD_LEN in src/impostor-api.js
+    if (k && !seen.has(k)) { seen.add(k); out.push(s); }
   }
   return out;
 }
 
 // A button that needs two taps (no browser confirm() popups).
-function confirmBtn(label, action, cls = "small") {
-  const b = el("button", { type: "button", class: cls }, label);
+function confirmBtn(label, action, cls = "small", props = {}) {
+  const b = el("button", { type: "button", class: cls, ...props }, label);
   let armed = false;
   b.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -201,27 +221,42 @@ function confirmBtn(label, action, cls = "small") {
 }
 
 /* ---------- Categories ---------- */
-// Every category in one shape: {key, name, words, kind, id}
+// Custom words are plain text: "Football" or "Football = popular game" (word = hint).
+function toEntry(text) {
+  const i = text.indexOf("=");
+  const word = (i < 0 ? text : text.slice(0, i)).trim(), hint = i < 0 ? "" : text.slice(i + 1).trim();
+  return { id: word.toLowerCase(), word, hint };
+}
+// One category = {key, id, name, kind, words: raw text (custom only), entries: [{id, word, hint}]}
+function customCat(c, kind) {
+  const byId = new Map(c.words.map(toEntry).filter((e) => e.word).map((e) => [e.id, e])); // no duplicates
+  return { key: kind === "perm" ? "p:" + c.id : c.id, id: c.id, name: c.name, kind, words: c.words, entries: [...byId.values()] };
+}
 function allCats() {
   const i = LANGS.indexOf(S.lang);
   return [
-    ...S.perm.map((c) => ({ key: "p:" + c.id, id: c.id, name: c.name, words: c.words, kind: "perm" })),
-    ...S.temp.map((c) => ({ key: c.id, id: c.id, name: c.name, words: c.words, kind: "temp" })),
-    ...window.BUILTIN.map((c) => ({ key: c.id, id: c.id, name: c[S.lang], words: c.words.map((w) => w[i]), kind: "builtin" })),
+    ...S.perm.map((c) => customCat(c, "perm")),
+    ...S.temp.map((c) => customCat(c, "temp")),
+    ...window.BUILTIN.map((c) => ({ key: c.id, id: c.id, name: c[S.lang], kind: "builtin",
+      entries: c.groups.flatMap((g) => g.words.map((w) => ({ id: w[1], word: w[i], hint: g.hint[i] }))) })),
   ];
 }
-const pool = () => allCats().filter((c) => S.selected.has(c.key) && c.words.length);
+const pool = () => allCats().filter((c) => S.selected.has(c.key) && c.entries.length > 1);
 
 // Pick a category first (so small categories get a fair chance), then an unused word in it.
 function pickWord() {
   const cats = pool();
-  const fresh = (c) => c.words.filter((w) => !S.used.has(c.key + "|" + w));
+  const fresh = (c) => c.entries.filter((e) => !S.used.has(c.key + "|" + e.id));
   let candidates = cats.filter((c) => fresh(c).length);
   if (!candidates.length) { S.used.clear(); candidates = cats; } // everything played: start over
   const cat = rand(candidates);
-  const word = rand(fresh(cat).length ? fresh(cat) : cat.words);
-  S.used.add(cat.key + "|" + word);
-  return { cat: cat.name, word };
+  const entry = rand(fresh(cat));
+  S.used.add(cat.key + "|" + entry.id);
+  // "In the dark": the impostor's word. Same hint = similar word; otherwise any other word of the category.
+  const others = cat.entries.filter((e) => e.id !== entry.id);
+  const similar = others.filter((e) => e.hint && e.hint === entry.hint);
+  const decoy = rand(similar.length ? similar : others).word;
+  return { cat: cat.name, word: entry.word, hint: entry.hint || cat.name, decoy };
 }
 
 /* ---------- Server API ---------- */
@@ -243,7 +278,9 @@ const errText = (e) => (T[S.lang]["e_" + e.code] ? t("e_" + e.code) : t("e_gener
 async function loadPerm() {
   try {
     const d = await api("/categories");
+    const known = new Set(S.perm.map((c) => c.id));
     S.perm = d.categories || [];
+    S.perm.forEach((c) => { if (!known.has(c.id)) S.selected.add("p:" + c.id); }); // new ones start selected
     S.permStatus = "ok";
   } catch { S.permStatus = "offline"; }
   render();
@@ -263,6 +300,7 @@ function render() {
   document.documentElement.lang = S.lang;
   $("lang").value = S.lang;
   $("lang").setAttribute("aria-label", t("language"));
+  $("reset").replaceChildren(confirmBtn(t("resetAll"), resetAll, "", { title: t("resetHelp") }));
   $("title1").textContent = t("title").slice(0, 5); // white part
   $("title2").textContent = t("title").slice(5);    // red part
   document.title = t("title") + " · dazzlingLeone";
@@ -287,7 +325,7 @@ function renderSetup() {
   const add = () => {
     const name = input.value.trim();
     if (name && S.players.length < 20 && !S.players.some((p) => p.toLowerCase() === name.toLowerCase())) {
-      S.players.push(name); persist(); render(); $("view-setup").querySelector("input").focus();
+      S.players.push(name); render(); $("view-setup").querySelector("input").focus();
     } else input.select();
   };
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
@@ -304,15 +342,15 @@ function renderSetup() {
       el("div", { class: "row" }, el("div", { class: "grow" }, input), el("button", { type: "button", onclick: add }, t("addPlayer"))),
       el("div", { class: "chips", style: "margin-top:10px" },
         S.players.map((p, i) => el("span", { class: "chip" }, p,
-          el("button", { type: "button", "aria-label": "×", onclick: () => { S.players.splice(i, 1); persist(); render(); } }, "×")))),
+          el("button", { type: "button", "aria-label": "×", onclick: () => { S.players.splice(i, 1); render(); } }, "×")))),
       S.players.length < 3 ? el("p", { class: "muted" }, t("minPlayers")) : null),
 
     el("div", { class: "card" },
       el("h2", {}, t("impostors")),
       el("div", { class: "stepper" },
-        el("button", { type: "button", disabled: S.impostors <= 1, onclick: () => { S.impostors--; persist(); render(); } }, "−"),
+        el("button", { type: "button", disabled: S.impostors <= 1, onclick: () => { S.impostors--; render(); } }, "−"),
         el("b", {}, S.impostors),
-        el("button", { type: "button", disabled: S.impostors >= maxImpostors(), onclick: () => { S.impostors++; persist(); render(); } }, "+"))),
+        el("button", { type: "button", disabled: S.impostors >= maxImpostors(), onclick: () => { S.impostors++; render(); } }, "+"))),
 
     el("div", { class: "card" },
       el("h2", {}, t("categories")),
@@ -321,13 +359,21 @@ function renderSetup() {
         el("button", { type: "button", onclick: () => { S.tab = "cats"; render(); } }, t("choose")))),
 
     el("div", { class: "card" },
+      el("h2", {}, t("mode")),
+      el("div", { class: "seg" }, ["classic", "dark"].map((m) => el("label", {},
+        el("input", { type: "radio", name: "mode", value: m, checked: S.mode === m, onchange: () => { S.mode = m; render(); } }),
+        el("span", {}, t(m))))),
+      el("p", { class: "muted" }, t(S.mode + "Help"))),
+
+    el("div", { class: "card" },
       el("h2", {}, t("options")),
       el("label", { class: "switch" }, t("showCatAll"),
-        el("input", { type: "checkbox", checked: S.showCatAll, onchange: (e) => { S.showCatAll = e.target.checked; persist(); } })),
-      el("label", { class: "switch" }, t("impHint"),
-        el("input", { type: "checkbox", checked: S.impHint, onchange: (e) => { S.impHint = e.target.checked; persist(); } })),
+        el("input", { type: "checkbox", checked: S.showCatAll, onchange: (e) => { S.showCatAll = e.target.checked; } })),
+      // No hint in the dark: it would tell the impostor who they are.
+      S.mode === "dark" ? null : el("label", { class: "switch" }, t("impHint"),
+        el("input", { type: "checkbox", checked: S.impHint, onchange: (e) => { S.impHint = e.target.checked; } })),
       el("label", { class: "switch" }, t("timer"),
-        el("select", { style: "width:auto", onchange: (e) => { S.timerMin = +e.target.value; persist(); } },
+        el("select", { style: "width:auto", onchange: (e) => { S.timerMin = +e.target.value; } },
           [0, 1, 2, 3, 5, 8].map((m) => el("option", { value: m, selected: S.timerMin === m || null }, m ? m + " min" : t("off")))))),
 
     errs.length ? el("p", { class: "err" }, errs.join(" ")) : "", // "" and not null: replaceChildren(null) prints "null"
@@ -340,12 +386,12 @@ function startRound() {
   const n = S.players.length;
   const imps = new Set();
   while (imps.size < Math.min(S.impostors, maxImpostors())) imps.add(Math.floor(Math.random() * n));
-  const { cat, word } = pickWord();
+  const { cat, word, hint, decoy } = pickWord();
   S.round = {
-    players: [...S.players], imps, cat, word, idx: 0, shown: false, phase: "reveal",
+    players: [...S.players], dark: S.mode === "dark", imps, cat, word, hint, decoy, idx: 0, shown: false, phase: "reveal",
     starter: Math.floor(Math.random() * n), scored: false,
   };
-  persist();
+
   render();
 }
 
@@ -357,15 +403,18 @@ function renderReveal() {
       el("div", { class: "muted" }, r.idx + 1, " / ", r.players.length),
       el("div", {}, t("passTo")),
       el("div", { class: "who" }, name),
-      el("button", { type: "button", class: "primary big", onclick: () => { r.shown = true; render(); } }, t("seeRole", name))));
+      el("button", { type: "button", class: "primary big", onclick: () => { r.shown = true; render(); } }, t(r.dark ? "seeWord" : "seeRole", name)),
+      confirmBtn(t("cancelRound"), () => { S.round = null; render(); }, "ghost")));
     return;
   }
-  const body = isImp
+  // In the dark, everyone gets exactly the same screen. Only the word changes.
+  const body = isImp && !r.dark
     ? [el("div", { class: "secret imp" }, t("youAreImp")),
-       el("div", {}, S.impHint ? t("category", r.cat) : t("noHint")),
+       el("div", {}, S.impHint ? t("hint", r.hint) : t("noHint")),
+       S.showCatAll ? el("div", { class: "muted" }, t("category", r.cat)) : null,
        r.imps.size > 1 ? el("div", { class: "note" }, t("nImps", r.imps.size)) : null]
-    : [el("div", { class: "muted" }, t("secretWord")),
-       el("div", { class: "secret" }, r.word),
+    : [el("div", { class: "muted" }, t(r.dark ? "yourWord" : "secretWord")),
+       el("div", { class: "secret" }, isImp ? r.decoy : r.word),
        S.showCatAll ? el("div", { class: "muted" }, t("category", r.cat)) : null];
   v.replaceChildren(el("div", { class: "card reveal" },
     el("div", { class: "who" }, name), ...body,
@@ -400,7 +449,7 @@ function renderPlay() {
   v.replaceChildren(
     el("div", { class: "card center" },
       el("div", { class: "who" }, t("starts", r.players[r.starter])),
-      el("p", { class: "muted" }, t("rules")),
+      el("p", { class: "muted" }, t(r.dark ? "darkRules" : "rules")),
       S.showCatAll ? el("p", {}, t("category", r.cat)) : null),
     timerBox,
     el("button", { type: "button", class: "primary big", onclick: () => { stopTimer(); r.phase = "result"; render(); } }, t("reveal")),
@@ -418,7 +467,7 @@ function award(kind) {
     const pts = kind === "caught" ? (imp ? 0 : 1) : kind === "escaped" ? (imp ? 2 : 0) : (imp ? 3 : 0);
     S.scores[p] = (S.scores[p] || 0) + pts;
   });
-  persist();
+
   render();
 }
 
@@ -430,6 +479,7 @@ function renderResult() {
       el("div", { class: "secret imp" }, imps.join(", ")),
       el("div", { class: "muted", style: "margin-top:12px" }, t("theWord")),
       el("div", { class: "secret" }, r.word),
+      r.dark ? [el("div", { class: "muted", style: "margin-top:12px" }, t("impWord")), el("div", { class: "secret imp" }, r.decoy)] : null,
       el("div", { class: "muted" }, t("category", r.cat))),
     el("div", { class: "card" },
       el("h2", {}, t("whatHappened")),
@@ -454,7 +504,7 @@ function renderScores() {
       ? el("table", {}, el("tbody", {}, rows.map(([n, s]) => el("tr", {}, el("td", {}, n), el("td", {}, s)))))
       : el("p", { class: "muted" }, t("noScores")),
     el("p", {}),
-    rows.length ? confirmBtn(t("resetScores"), () => { S.scores = {}; persist(); render(); }, "") : null));
+    rows.length ? confirmBtn(t("resetScores"), () => { S.scores = {}; render(); }, "") : null));
 }
 
 /* --- Categories manager --- */
@@ -476,7 +526,7 @@ function renderCats() {
     codeWrap.replaceChildren();
     if (kind !== "perm") return;
     if (S.code) codeWrap.append(el("div", { class: "row" }, el("span", { class: "muted grow" }, t("codeSaved")),
-      el("button", { type: "button", class: "small", onclick: () => { S.code = ""; store.del("localStorage", "imp.code"); updateKind(); } }, t("forget"))));
+      el("button", { type: "button", class: "small", onclick: () => { S.code = ""; updateKind(); } }, t("forget"))));
     else codeWrap.append(el("label", { class: "muted" }, t("editCode")), codeInput);
   };
   const radio = (val, label) => el("label", {},
@@ -492,7 +542,7 @@ function renderCats() {
     if (kind === "temp") {
       if (ed) Object.assign(S.temp.find((c) => c.id === ed.id), data);
       else { const id = "t-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.temp.push({ id, ...data }); S.selected.add(id); }
-      S.editing = null; persist(); return render();
+      S.editing = null; return render();
     }
     const code = S.code || codeInput.value.trim();
     if (!code) return (err.textContent = t("e_code_required"));
@@ -501,13 +551,13 @@ function renderCats() {
       const res = ed && ed.id
         ? await api("/categories/" + encodeURIComponent(ed.id), { method: "PUT", body: JSON.stringify(data), code })
         : await api("/categories", { method: "POST", body: JSON.stringify(data), code });
-      S.code = code; store.set("localStorage", "imp.code", code);
+      S.code = code;
       if (ed && ed.fromTemp) { S.temp = S.temp.filter((c) => c.id !== ed.fromTemp); S.selected.delete(ed.fromTemp); }
       if (!ed || ed.fromTemp) S.selected.add("p:" + res.category.id);
-      S.editing = null; persist();
+      S.editing = null;
       await loadPerm();
     } catch (e) {
-      if (e.code === "bad_code") { S.code = ""; store.del("localStorage", "imp.code"); updateKind(); }
+      if (e.code === "bad_code") { S.code = ""; updateKind(); }
       err.textContent = errText(e);
       btn.disabled = false;
     }
@@ -535,20 +585,20 @@ function renderCats() {
       if (S.permStatus === "ok") actions.push(el("button", { type: "button", class: "small", onclick: (e) => {
         e.stopPropagation(); S.editing = { kind: "perm", id: null, name: c.name, words: c.words, fromTemp: c.id }; render(); window.scrollTo(0, 0);
       } }, t("makePerm")));
-      actions.push(confirmBtn(t("del"), () => { S.temp = S.temp.filter((x) => x.id !== c.id); S.selected.delete(c.key); persist(); render(); }));
+      actions.push(confirmBtn(t("del"), () => { S.temp = S.temp.filter((x) => x.id !== c.id); S.selected.delete(c.key); render(); }));
     }
     if (c.kind === "perm") {
       actions.push(el("button", { type: "button", class: "small", onclick: (e) => { e.stopPropagation(); S.editing = { kind: "perm", id: c.id, name: c.name, words: c.words }; render(); window.scrollTo(0, 0); } }, t("edit")));
       actions.push(confirmBtn(t("del"), async () => {
-        // No saved code yet: it gets saved the first time a permanent category is created or edited.
+        // No code yet: it is remembered (until you leave the page) the first time a permanent category is created or edited.
         if (!S.code) return alertInline(t("e_code_required") + " (" + t("edit") + " → " + t("editCode") + ")");
-        try { await api("/categories/" + encodeURIComponent(c.id), { method: "DELETE", code: S.code }); S.selected.delete(c.key); persist(); await loadPerm(); }
+        try { await api("/categories/" + encodeURIComponent(c.id), { method: "DELETE", code: S.code }); S.selected.delete(c.key); await loadPerm(); }
         catch (e) { alertInline(errText(e)); }
       }));
     }
-    return el("div", { class: "cat" + (on ? " on" : ""), onclick: () => { on ? S.selected.delete(c.key) : S.selected.add(c.key); persist(); render(); } },
+    return el("div", { class: "cat" + (on ? " on" : ""), onclick: () => { on ? S.selected.delete(c.key) : S.selected.add(c.key); render(); } },
       el("span", { class: "box" }, on ? "✓" : ""),
-      el("span", { class: "grow" }, c.name, " ", el("span", { class: "muted" }, "(", c.words.length, ")")),
+      el("span", { class: "grow" }, c.name, " ", el("span", { class: "muted" }, "(", c.entries.length, ")")),
       c.kind !== "builtin" ? el("span", { class: "tag " + c.kind }, t(c.kind === "perm" ? "tagPerm" : "tagTemp")) : null,
       actions.length ? el("div", { class: "acts" }, actions) : null);
   };
@@ -557,7 +607,7 @@ function renderCats() {
     const list = cats.filter((c) => c.kind === kind);
     return [el("h2", { style: "margin-top:14px" }, title), list.length ? list.map(row) : el("p", { class: "muted" }, emptyMsg)];
   };
-  const setAll = (on) => { cats.forEach((c) => (on ? S.selected.add(c.key) : S.selected.delete(c.key))); persist(); render(); };
+  const setAll = (on) => { cats.forEach((c) => (on ? S.selected.add(c.key) : S.selected.delete(c.key))); render(); };
 
   $("view-cats").replaceChildren(
     form,
@@ -576,7 +626,14 @@ function renderCats() {
 function alertInline(msg) { const n = $("catMsg"); if (n) { n.textContent = msg; n.className = "grow err"; } }
 
 /* ---------- Boot ---------- */
-$("lang").addEventListener("change", (e) => { S.lang = e.target.value; persist(); render(); });
+// Delete what older versions of the game saved on this device.
+try {
+  ["imp.settings", "imp.code", "imp.scores"].forEach((k) => localStorage.removeItem(k));
+  ["imp.temp", "imp.used"].forEach((k) => sessionStorage.removeItem(k));
+} catch { /* storage blocked: nothing to delete */ }
+// The Back button can bring back a frozen copy of the page, old game included: reload instead.
+window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+$("lang").addEventListener("change", (e) => { S.lang = e.target.value; render(); });
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; S.editing = null; render(); }));
 render();
 loadPerm();
